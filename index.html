@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>万能工具箱 - 免费在线工具集</title>
+<meta name="description" content="60+免费在线工具，打开即用，无需安装。文字工具、图片工具、实用工具、小游戏等。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#6366f1;--primary-dark:#4f46e5;--secondary:#8b5cf6;--green:#22c55e;--red:#ef4444;--orange:#f59e0b;--blue:#3b82f6;--pink:#ec4899;--teal:#14b8a6;--hero-bg:#0f172a;--content-bg:#f8fafc;--card-bg:#fff;--text:#1e293b;--text-light:#64748b;--border:#e2e8f0;--shadow:0 1px 3px rgba(0,0,0,.1);--shadow-md:0 4px 12px rgba(0,0,0,.1);--shadow-lg:0 10px 30px rgba(0,0,0,.12);--shadow-xl:0 20px 50px rgba(0,0,0,.15);--radius:16px;--radius-sm:10px;--radius-xs:6px;--transition:all .3s cubic-bezier(.4,0,.2,1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--content-bg);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,textarea,select{font-family:inherit;outline:none}
+
+.hero{background:linear-gradient(135deg,var(--hero-bg) 0%,#1e1b4b 50%,#312e81 100%);padding:80px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(99,102,241,.15) 0%,transparent 50%),radial-gradient(circle at 70% 30%,rgba(139,92,246,.1) 0%,transparent 50%);animation:heroFloat 20s ease-in-out infinite}
+@keyframes heroFloat{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(30px,-20px) rotate(1deg)}66%{transform:translate(-20px,15px) rotate(-1deg)}}
+.hero-content{position:relative;z-index:1;max-width:700px;margin:0 auto}
+.hero h1{font-size:clamp(2.2rem,6vw,3.5rem);font-weight:800;color:#fff;margin-bottom:12px;letter-spacing:-.02em;text-shadow:0 2px 20px rgba(99,102,241,.3)}
+.hero .subtitle{font-size:clamp(1rem,2.5vw,1.2rem);color:rgba(255,255,255,.7);margin-bottom:32px;font-weight:300}
+.hero-search{display:flex;max-width:500px;margin:0 auto 28px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;overflow:hidden;backdrop-filter:blur(10px);transition:var(--transition)}
+.hero-search:focus-within{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);box-shadow:0 0 30px rgba(99,102,241,.3)}
+.hero-search input{flex:1;padding:16px 24px;background:transparent;border:none;color:#fff;font-size:1rem}
+.hero-search input::placeholder{color:rgba(255,255,255,.5)}
+.hero-search button{padding:16px 24px;background:var(--primary);color:#fff;font-size:1rem;font-weight:600;transition:var(--transition)}
+.hero-search button:hover{background:var(--primary-dark)}
+.hero-stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;color:rgba(255,255,255,.6);font-size:.9rem}
+.hero-stats span{background:rgba(255,255,255,.08);padding:8px 18px;border-radius:50px;border:1px solid rgba(255,255,255,.1)}
+
+.cat-nav-wrap{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+.cat-nav{display:flex;gap:8px;overflow-x:auto;padding:0 20px;max-width:1200px;margin:0 auto;scrollbar-width:none;-ms-overflow-style:none}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-btn{flex-shrink:0;padding:8px 20px;border-radius:50px;font-size:.88rem;font-weight:500;background:#f1f5f9;color:var(--text-light);transition:var(--transition);border:1px solid transparent;white-space:nowrap}
+.cat-btn:hover{background:#e2e8f0;color:var(--text)}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 2px 10px rgba(99,102,241,.3)}
+
+.tools-section{max-width:1200px;margin:0 auto;padding:32px 20px 40px}
+.section-title{font-size:1.3rem;font-weight:700;margin-bottom:20px;padding-left:4px;color:var(--text);display:flex;align-items:center;gap:10px}
+.section-title .icon{font-size:1.4rem}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:40px}
+.tool-card{background:var(--card-bg);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:var(--transition);cursor:pointer;border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;position:relative;overflow:hidden}
+.tool-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--primary),var(--secondary));opacity:0;transition:var(--transition)}
+.tool-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl);border-color:rgba(99,102,241,.2)}
+.tool-card:hover::before{opacity:1}
+.tool-card .tool-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.tool-card .tool-info{flex:1;min-width:0}
+.tool-card .tool-name{font-size:.95rem;font-weight:600;margin-bottom:4px;color:var(--text)}
+.tool-card .tool-desc{font-size:.82rem;color:var(--text-light);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.icon-blue{background:#eff6ff}.icon-purple{background:#f5f3ff}.icon-green{background:#f0fdf4}
+.icon-red{background:#fef2f2}.icon-orange{background:#fffbeb}.icon-pink{background:#fdf2f8}
+.icon-teal{background:#f0fdfa}.icon-indigo{background:#eef2ff}
+
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:1000;animation:fadeIn .2s ease}
+.modal-overlay.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card-bg);width:100%;max-width:800px;max-height:90vh;margin:auto;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden;display:flex;flex-direction:column;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(min-width:640px){.modal{border-radius:var(--radius);max-height:85vh}}
+.modal-header{display:flex;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border);background:#fafbfc;flex-shrink:0}
+.modal-header h2{flex:1;font-size:1.15rem;font-weight:700}
+.modal-close{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1f5f9;color:var(--text-light);font-size:1.2rem;transition:var(--transition)}
+.modal-close:hover{background:#e2e8f0;color:var(--text)}
+.modal-body{flex:1;overflow-y:auto;padding:24px}
+.modal-body::-webkit-scrollbar{width:6px}
+.modal-body::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+
+.tool-panel{max-width:100%}
+.tool-panel label{display:block;font-size:.85rem;font-weight:600;margin-bottom:8px;color:var(--text)}
+.tool-panel textarea,.tool-panel input[type="text"],.tool-panel input[type="number"],.tool-panel input[type="url"],.tool-panel select{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.9rem;transition:var(--transition);background:#fff;color:var(--text);margin-bottom:16px}
+.tool-panel textarea{min-height:120px;resize:vertical}
+.tool-panel textarea:focus,.tool-panel input:focus,.tool-panel select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:var(--radius-sm);font-size:.88rem;font-weight:600;transition:var(--transition)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.btn-secondary{background:#f1f5f9;color:var(--text)}
+.btn-secondary:hover{background:#e2e8f0}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:#16a34a}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#dc2626}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.result-box{background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;min-height:60px;font-size:.88rem;line-height:1.6;word-break:break-all;white-space:pre-wrap;margin-bottom:16px}
+.tool-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.tool-row>*{flex:1;min-width:120px}
+.tool-row>*:last-child{flex:0 0 auto;min-width:auto}
+.divider{height:1px;background:var(--border);margin:16px 0}
+.stat-item{text-align:center;padding:16px;background:#f8fafc;border-radius:var(--radius-sm);margin-bottom:8px}
+.stat-item .stat-value{font-size:1.8rem;font-weight:700;color:var(--primary)}
+.stat-item .stat-label{font-size:.82rem;color:var(--text-light);margin-top:4px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:16px}
+
+.game-container{text-align:center}
+.game-score{font-size:1.2rem;font-weight:700;color:var(--primary);margin-bottom:12px}
+.game-msg{margin-top:12px;font-weight:600;min-height:24px}
+.game-btn{margin-top:10px}
+.grid-2048{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#bbada0;padding:10px;border-radius:var(--radius-sm);width:320px;margin:0 auto}
+.cell-2048{width:70px;height:70px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;border-radius:var(--radius-xs);background:#cdc1b4;color:#776e65;transition:all .15s ease}
+.cell-2048.v2{background:#eee4da}.cell-2048.v4{background:#ede0c8}.cell-2048.v8{background:#f2b179;color:#f9f6f2}
+.cell-2048.v16{background:#f59563;color:#f9f6f2}.cell-2048.v32{background:#f67c5f;color:#f9f6f2}.cell-2048.v64{background:#f65e3b;color:#f9f6f2}
+.cell-2048.v128{background:#edcf72;color:#f9f6f2;font-size:1.1rem}.cell-2048.v256{background:#edcc61;color:#f9f6f2;font-size:1.1rem}
+.cell-2048.v512{background:#edc850;color:#f9f6f2;font-size:1.1rem}.cell-2048.v1024{background:#edc53f;color:#f9f6f2;font-size:.95rem}
+.cell-2048.v2048{background:#edc22e;color:#f9f6f2;font-size:.95rem}.cell-2048.vsuper{background:#3c3a32;color:#f9f6f2;font-size:.85rem}
+.grid-mine{display:inline-grid;gap:2px;background:#c0c0c0;padding:4px;border-radius:var(--radius-xs)}
+.cell-mine{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;border-radius:3px;cursor:pointer;user-select:none;transition:background .1s;background:#d4d4d4;border-top:2px solid #fff;border-left:2px solid #fff;border-bottom:2px solid #999;border-right:2px solid #999}
+.cell-mine.revealed{background:#e8e8e8;border:1px solid #bbb}
+.cell-mine.mine-exploded{background:#ef4444;color:#fff}
+.cell-mine.n1{color:#2563eb}.cell-mine.n2{color:#16a34a}.cell-mine.n3{color:#dc2626}.cell-mine.n4{color:#7c3aed}
+.cell-mine.n5{color:#a16207}.cell-mine.n6{color:#0891b2}.cell-mine.n7{color:#1e293b}.cell-mine.n8{color:#6b7280}
+.grid-ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:240px;margin:0 auto}
+.cell-ttt{width:76px;height:76px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;background:#f1f5f9;border-radius:var(--radius-xs);cursor:pointer;transition:var(--transition)}
+.cell-ttt:hover{background:#e2e8f0}
+.cell-ttt.x{color:var(--primary)}.cell-ttt.o{color:var(--red)}
+.snake-canvas{background:#1e293b;border-radius:var(--radius-sm);display:block;margin:0 auto;border:2px solid var(--border)}
+.grid-whack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:270px;margin:0 auto}
+.cell-whack{width:80px;height:80px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:#d4d4d4;border-radius:var(--radius-sm);cursor:pointer;transition:background .1s;border-top:3px solid #fff;border-left:3px solid #fff;border-bottom:3px solid #999;border-right:3px solid #999;user-select:none}
+.cell-whack.active{background:#fbbf24;border-color:#f59e0b}
+.grid-memory{display:grid;gap:8px;margin:0 auto;width:fit-content}
+.cell-memory{width:70px;height:70px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition);background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:1.2rem;user-select:none}
+.cell-memory.revealed{background:#f8fafc;border:2px solid var(--primary)}
+.cell-memory.matched{background:#dcfce7;border:2px solid var(--green);pointer-events:none}
+
+.footer{background:#0f172a;color:rgba(255,255,255,.7);text-align:center;padding:48px 20px 32px}
+.footer h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
+.footer p{font-size:.88rem;margin-bottom:24px}
+.donate-area{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.donate-img{width:180px;height:180px;border-radius:var(--radius-sm);background:rgba(255,255,255,.1);object-fit:cover;border:2px solid rgba(255,255,255,.15)}
+.donate-label{font-size:.85rem;margin-top:8px;color:rgba(255,255,255,.5)}
+.footer-credit{font-size:.82rem;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.1);padding-top:20px;line-height:1.8}
+
+@media(max-width:640px){
+  .hero{padding:60px 16px 40px}
+  .hero-search{max-width:100%}
+  .tools-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .tool-card{padding:16px;gap:10px}
+  .tool-card .tool-icon{width:40px;height:40px;font-size:1.2rem}
+  .modal{max-height:95vh;border-radius:0}
+  .modal-body{padding:16px}
+  .grid-2048{width:280px}
+  .cell-2048{width:60px;height:60px;font-size:1.1rem}
+  .grid-ttt{width:210px}
+  .cell-ttt{width:64px;height:64px;font-size:1.6rem}
+  .cell-memory{width:60px;height:60px;font-size:1.3rem}
+  .cell-mine{width:30px;height:30px;font-size:.75rem}
+}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:#1e293b;color:#fff;padding:12px 24px;border-radius:50px;font-size:.88rem;z-index:9999;transition:transform .3s ease;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.copy-hint{font-size:.78rem;color:var(--text-light);margin-top:4px}
+.accounting-item,.todo-item{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f8fafc;border-radius:var(--radius-sm);margin-bottom:8px}
+.todo-item input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
+.todo-item.done span{text-decoration:line-through;color:var(--text-light)}
+.notepad-textarea{width:100%;min-height:300px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.9rem;resize:vertical;line-height:1.8}
+.water-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f0f9ff;border-radius:var(--radius-xs);margin-bottom:4px;font-size:.88rem}
+.pomodoro-display{font-size:3rem;font-weight:700;text-align:center;color:var(--primary);padding:30px 0}
+canvas#colorPickerCanvas{cursor:crosshair}
+canvas#gradientCanvas{border-radius:var(--radius-sm);border:1px solid var(--border)}
+.palette-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.palette-swatch{width:50px;height:50px;border-radius:var(--radius-xs);cursor:pointer;border:2px solid var(--border);transition:var(--transition)}
+.palette-swatch:hover{transform:scale(1.15)}
+.markdown-preview{border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;min-height:200px;line-height:1.8}
+.markdown-preview h1,.markdown-preview h2,.markdown-preview h3{margin:12px 0 6px}
+.markdown-preview p{margin:6px 0}
+.markdown-preview code{background:#f1f5f9;padding:2px 6px;border-radius:3px;font-size:.9em}
+.markdown-preview pre{background:#1e293b;color:#e2e8f0;padding:16px;border-radius:8px;overflow-x:auto;margin:8px 0}
+.markdown-preview pre code{background:transparent;color:inherit}
+.markdown-preview ul,.markdown-preview ol{padding-left:24px;margin:6px 0}
+.markdown-preview blockquote{border-left:3px solid var(--primary);padding-left:12px;color:var(--text-light);margin:8px 0}
+.markdown-preview a{color:var(--primary)}
+</style>
+</head>
+<body>
+<section class="hero">
+<div class="hero-content">
+<h1>万能工具箱</h1>
+<p class="subtitle">免费在线工具，打开即用，无需安装</p>
+<div class="hero-search">
+<input type="text" id="heroSearch" placeholder="搜索工具..." autocomplete="off">
+<button onclick="doSearch()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+</div>
+<div class="hero-stats"><span>60+工具</span><span>完全免费</span><span>无需注册</span></div>
+</div>
+</section>
+
+<div class="cat-nav-wrap">
+<nav class="cat-nav" id="catNav">
+<button class="cat-btn active" data-cat="all">全部</button>
+<button class="cat-btn" data-cat="links">常用链接</button>
+<button class="cat-btn" data-cat="text">文字工具</button>
+<button class="cat-btn" data-cat="image">图片工具</button>
+<button class="cat-btn" data-cat="file">文件格式</button>
+<button class="cat-btn" data-cat="util">实用工具</button>
+<button class="cat-btn" data-cat="life">生活工具</button>
+<button class="cat-btn" data-cat="dev">开发工具</button>
+<button class="cat-btn" data-cat="game">趣味小游戏</button>
+</nav>
+</div>
+
+<main class="tools-section" id="toolsSection">
+<div class="tool-group" data-cat="links"><div class="section-title"><span class="icon">🔗</span>常用链接</div><div class="tools-grid">
+<div class="tool-card" data-cat="links" data-id="baidu" data-name="百度" onclick="openTool('links','baidu')"><div class="tool-icon icon-blue">🔍</div><div class="tool-info"><div class="tool-name">百度</div><div class="tool-desc">全球最大中文搜索引擎</div></div></div>
+<div class="tool-card" data-cat="links" data-id="bilibili" data-name="哔哩哔哩" onclick="openTool('links','bilibili')"><div class="tool-icon icon-pink">📺</div><div class="tool-info"><div class="tool-name">哔哩哔哩</div><div class="tool-desc">B站，年轻人的视频社区</div></div></div>
+<div class="tool-card" data-cat="links" data-id="douyin" data-name="抖音" onclick="openTool('links','douyin')"><div class="tool-icon icon-red">🎵</div><div class="tool-info"><div class="tool-name">抖音</div><div class="tool-desc">记录美好生活</div></div></div>
+<div class="tool-card" data-cat="links" data-id="zhihu" data-name="知乎" onclick="openTool('links','zhihu')"><div class="tool-icon icon-blue">💡</div><div class="tool-info"><div class="tool-name">知乎</div><div class="tool-desc">有问题就会有答案</div></div></div>
+<div class="tool-card" data-cat="links" data-id="taobao" data-name="淘宝" onclick="openTool('links','taobao')"><div class="tool-icon icon-orange">🛒</div><div class="tool-info"><div class="tool-name">淘宝</div><div class="tool-desc">淘到你想要的</div></div></div>
+<div class="tool-card" data-cat="links" data-id="douban" data-name="豆瓣" onclick="openTool('links','douban')"><div class="tool-icon icon-green">📖</div><div class="tool-info"><div class="tool-name">豆瓣</div><div class="tool-desc">精神角落，文化生活社区</div></div></div>
+<div class="tool-card" data-cat="links" data-id="weibo" data-name="微博" onclick="openTool('links','weibo')"><div class="tool-icon icon-red">📱</div><div class="tool-info"><div class="tool-name">微博</div><div class="tool-desc">随时随地发现新鲜事</div></div></div>
+<div class="tool-card" data-cat="links" data-id="googletrans" data-name="Google翻译" onclick="openTool('links','googletrans')"><div class="tool-icon icon-blue">🌍</div><div class="tool-info"><div class="tool-name">Google翻译</div><div class="tool-desc">免费在线翻译工具</div></div></div>
+<div class="tool-card" data-cat="links" data-id="notion" data-name="Notion" onclick="openTool('links','notion')"><div class="tool-icon icon-indigo">📝</div><div class="tool-info"><div class="tool-name">Notion</div><div class="tool-desc">一站式协作与笔记工具</div></div></div>
+<div class="tool-card" data-cat="links" data-id="zhipu" data-name="智谱清言" onclick="openTool('links','zhipu')"><div class="tool-icon icon-purple">🤖</div><div class="tool-info"><div class="tool-name">智谱清言</div><div class="tool-desc">智谱AI大模型助手</div></div></div>
+<div class="tool-card" data-cat="links" data-id="youtube" data-name="YouTube" onclick="openTool('links','youtube')"><div class="tool-icon icon-red">▶️</div><div class="tool-info"><div class="tool-name">YouTube</div><div class="tool-desc">全球最大视频平台</div></div></div>
+<div class="tool-card" data-cat="links" data-id="github" data-name="GitHub" onclick="openTool('links','github')"><div class="tool-icon icon-indigo">🐙</div><div class="tool-info"><div class="tool-name">GitHub</div><div class="tool-desc">全球最大代码托管平台</div></div></div>
+<div class="tool-card" data-cat="links" data-id="chatgpt" data-name="ChatGPT" onclick="openTool('links','chatgpt')"><div class="tool-icon icon-green">💬</div><div class="tool-info"><div class="tool-name">ChatGPT</div><div class="tool-desc">OpenAI智能对话助手</div></div></div>
+<div class="tool-card" data-cat="links" data-id="qqvideo" data-name="腾讯视频" onclick="openTool('links','qqvideo')"><div class="tool-icon icon-blue">🎬</div><div class="tool-info"><div class="tool-name">腾讯视频</div><div class="tool-desc">海量高清视频畅享</div></div></div>
+<div class="tool-card" data-cat="links" data-id="jd" data-name="京东" onclick="openTool('links','jd')"><div class="tool-icon icon-red">📦</div><div class="tool-info"><div class="tool-name">京东</div><div class="tool-desc">多快好省，只为品质生活</div></div></div>
+<div class="tool-card" data-cat="links" data-id="xiaohongshu" data-name="小红书" onclick="openTool('links','xiaohongshu')"><div class="tool-icon icon-red">📕</div><div class="tool-info"><div class="tool-name">小红书</div><div class="tool-desc">标记我的生活</div></div></div>
+<div class="tool-card" data-cat="links" data-id="netease_music" data-name="网易云音乐" onclick="openTool('links','netease_music')"><div class="tool-icon icon-red">🎧</div><div class="tool-info"><div class="tool-name">网易云音乐</div><div class="tool-desc">音乐的力量</div></div></div>
+<div class="tool-card" data-cat="links" data-id="pdd" data-name="拼多多" onclick="openTool('links','pdd')"><div class="tool-icon icon-orange">🏷️</div><div class="tool-info"><div class="tool-name">拼多多</div><div class="tool-desc">拼着买更便宜</div></div></div>
+<div class="tool-card" data-cat="links" data-id="meituan" data-name="美团" onclick="openTool('links','meituan')"><div class="tool-icon icon-orange">🛵</div><div class="tool-info"><div class="tool-name">美团</div><div class="tool-desc">美好生活小帮手</div></div></div>
+<div class="tool-card" data-cat="links" data-id="zhihu_hot" data-name="知乎热榜" onclick="openTool('links','zhihu_hot')"><div class="tool-icon icon-red">🔥</div><div class="tool-info"><div class="tool-name">知乎热榜</div><div class="tool-desc">实时热门话题聚合</div></div></div>
+</div></div>
+<div class="tool-group" data-cat="text"><div class="section-title"><span class="icon">✏️</span>文字工具</div><div class="tools-grid">
+<div class="tool-card" data-cat="text" data-id="textCount" data-name="字数统计" onclick="openTool('text','textCount')"><div class="tool-icon icon-blue">🔢</div><div class="tool-info"><div class="tool-name">字数统计</div><div class="tool-desc">统计文本字数、字符数、行数等</div></div></div>
+<div class="tool-card" data-cat="text" data-id="textCase" data-name="大小写转换" onclick="openTool('text','textCase')"><div class="tool-icon icon-purple">Aa</div><div class="tool-info"><div class="tool-name">大小写转换</div><div class="tool-desc">英文大小写、首字母转换</div></div></div>
+<div class="tool-card" data-cat="text" data-id="jsonFormat" data-name="JSON格式化" onclick="openTool('text','jsonFormat')"><div class="tool-icon icon-orange">{}</div><div class="tool-info"><div class="tool-name">JSON格式化</div><div class="tool-desc">JSON美化、压缩、校验</div></div></div>
+<div class="tool-card" data-cat="text" data-id="base64" data-name="Base64编解码" onclick="openTool('text','base64')"><div class="tool-icon icon-teal">🔐</div><div class="tool-info"><div class="tool-name">Base64编解码</div><div class="tool-desc">Base64编码与解码互转</div></div></div>
+<div class="tool-card" data-cat="text" data-id="urlEncode" data-name="URL编码" onclick="openTool('text','urlEncode')"><div class="tool-icon icon-green">🔗</div><div class="tool-info"><div class="tool-name">URL编码</div><div class="tool-desc">URL编码与解码转换</div></div></div>
+<div class="tool-card" data-cat="text" data-id="hashGen" data-name="哈希生成" onclick="openTool('text','hashGen')"><div class="tool-icon icon-indigo">#️⃣</div><div class="tool-info"><div class="tool-name">哈希生成</div><div class="tool-desc">MD5/SHA1/SHA256哈希生成</div></div></div>
+<div class="tool-card" data-cat="text" data-id="passwordGen" data-name="密码生成" onclick="openTool('text','passwordGen')"><div class="tool-icon icon-red">🔑</div><div class="tool-info"><div class="tool-name">密码生成</div><div class="tool-desc">随机安全密码生成器</div></div></div>
+<div class="tool-card" data-cat="text" data-id="loremIpsum" data-name="随机文本" onclick="openTool('text','loremIpsum')"><div class="tool-icon icon-purple">📄</div><div class="tool-info"><div class="tool-name">随机文本</div><div class="tool-desc">生成Lorem Ipsum占位文本</div></div></div>
+<div class="tool-card" data-cat="text" data-id="unicode" data-name="Unicode转换" onclick="openTool('text','unicode')"><div class="tool-icon icon-blue">🔤</div><div class="tool-info"><div class="tool-name">Unicode转换</div><div class="tool-desc">Unicode字符编码查询与转换</div></div></div>
+<div class="tool-card" data-cat="text" data-id="textDiff" data-name="文本对比" onclick="openTool('text','textDiff')"><div class="tool-icon icon-orange">🔍</div><div class="tool-info"><div class="tool-name">文本对比</div><div class="tool-desc">对比两段文本差异</div></div></div>
+<div class="tool-card" data-cat="text" data-id="regex" data-name="正则测试" onclick="openTool('text','regex')"><div class="tool-icon icon-green">🧪</div><div class="tool-info"><div class="tool-name">正则测试</div><div class="tool-desc">正则表达式在线测试</div></div></div>
+<div class="tool-card" data-cat="text" data-id="timestamp" data-name="时间戳转换" onclick="openTool('text','timestamp')"><div class="tool-icon icon-teal">⏰</div><div class="tool-info"><div class="tool-name">时间戳转换</div><div class="tool-desc">Unix时间戳与日期互转</div></div></div>
+</div></div>
+
+<div class="tool-group" data-cat="image"><div class="section-title"><span class="icon">🖼️</span>图片工具</div><div class="tools-grid">
+<div class="tool-card" data-cat="image" data-id="imageResize" data-name="图片缩放" onclick="openTool('image','imageResize')"><div class="tool-icon icon-blue">📐</div><div class="tool-info"><div class="tool-name">图片缩放</div><div class="tool-desc">调整图片尺寸大小</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageConvert" data-name="格式转换" onclick="openTool('image','imageConvert')"><div class="tool-icon icon-purple">🔄</div><div class="tool-info"><div class="tool-name">格式转换</div><div class="tool-desc">PNG/JPG/WebP格式互转</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageCompress" data-name="图片压缩" onclick="openTool('image','imageCompress')"><div class="tool-icon icon-green">📦</div><div class="tool-info"><div class="tool-name">图片压缩</div><div class="tool-desc">压缩图片减小文件体积</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageCrop" data-name="裁剪" onclick="openTool('image','imageCrop')"><div class="tool-icon icon-orange">✂️</div><div class="tool-info"><div class="tool-name">裁剪</div><div class="tool-desc">自定义裁剪图片区域</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageRotate" data-name="旋转翻转" onclick="openTool('image','imageRotate')"><div class="tool-icon icon-teal">🔃</div><div class="tool-info"><div class="tool-name">旋转翻转</div><div class="tool-desc">图片旋转与镜像翻转</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageGray" data-name="黑白滤镜" onclick="openTool('image','imageGray')"><div class="tool-icon icon-indigo">⬛</div><div class="tool-info"><div class="tool-name">黑白滤镜</div><div class="tool-desc">一键转黑白灰度效果</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageBlur" data-name="模糊滤镜" onclick="openTool('image','imageBlur')"><div class="tool-icon icon-blue">🌫️</div><div class="tool-info"><div class="tool-name">模糊滤镜</div><div class="tool-desc">高斯模糊滤镜效果</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageWatermark" data-name="水印" onclick="openTool('image','imageWatermark')"><div class="tool-icon icon-purple">💧</div><div class="tool-info"><div class="tool-name">水印</div><div class="tool-desc">给图片添加文字水印</div></div></div>
+<div class="tool-card" data-cat="image" data-id="colorPicker" data-name="取色器" onclick="openTool('image','colorPicker')"><div class="tool-icon icon-pink">🎨</div><div class="tool-info"><div class="tool-name">取色器</div><div class="tool-desc">从图片中提取颜色值</div></div></div>
+<div class="tool-card" data-cat="image" data-id="imageToBase64" data-name="图片转Base64" onclick="openTool('image','imageToBase64')"><div class="tool-icon icon-orange">📐</div><div class="tool-info"><div class="tool-name">图片转Base64</div><div class="tool-desc">将图片转为Base64编码</div></div></div>
+<div class="tool-card" data-cat="image" data-id="colorPalette" data-name="调色板" onclick="openTool('image','colorPalette')"><div class="tool-icon icon-green">🎨</div><div class="tool-info"><div class="tool-name">调色板</div><div class="tool-desc">从图片提取主要配色</div></div></div>
+<div class="tool-card" data-cat="image" data-id="gradient" data-name="渐变生成" onclick="openTool('image','gradient')"><div class="tool-icon icon-indigo">🌈</div><div class="tool-info"><div class="tool-name">渐变生成</div><div class="tool-desc">CSS渐变色生成器</div></div></div>
+</div></div>
+<div class="tool-group" data-cat="file"><div class="section-title"><span class="icon">📁</span>文件格式</div><div class="tools-grid">
+<div class="tool-card" data-cat="file" data-id="fileSize" data-name="文件信息" onclick="openTool('file','fileSize')"><div class="tool-icon icon-blue">ℹ️</div><div class="tool-info"><div class="tool-name">文件信息</div><div class="tool-desc">查看文件大小和类型信息</div></div></div>
+<div class="tool-card" data-cat="file" data-id="audioInfo" data-name="音频信息" onclick="openTool('file','audioInfo')"><div class="tool-icon icon-purple">🎵</div><div class="tool-info"><div class="tool-name">音频信息</div><div class="tool-desc">查看音频文件详细信息</div></div></div>
+<div class="tool-card" data-cat="file" data-id="videoInfo" data-name="视频信息" onclick="openTool('file','videoInfo')"><div class="tool-icon icon-orange">🎬</div><div class="tool-info"><div class="tool-name">视频信息</div><div class="tool-desc">查看视频文件详细信息</div></div></div>
+<div class="tool-card" data-cat="file" data-id="pdfTool" data-name="PDF工具" onclick="openTool('file','pdfTool')"><div class="tool-icon icon-red">📕</div><div class="tool-info"><div class="tool-name">PDF工具</div><div class="tool-desc">PDF基础信息查看</div></div></div>
+<div class="tool-card" data-cat="file" data-id="heicConvert" data-name="HEIC转JPG" onclick="openTool('file','heicConvert')"><div class="tool-icon icon-green">📷</div><div class="tool-info"><div class="tool-name">HEIC转JPG</div><div class="tool-desc">HEIC图片格式转换</div></div></div>
+<div class="tool-card" data-cat="file" data-id="docTool" data-name="Word转PDF" onclick="openTool('file','docTool')"><div class="tool-icon icon-blue">📄</div><div class="tool-info"><div class="tool-name">Word转PDF</div><div class="tool-desc">文档格式提示与转换</div></div></div>
+<div class="tool-card" data-cat="file" data-id="excelCsv" data-name="Excel/CSV" onclick="openTool('file','excelCsv')"><div class="tool-icon icon-green">📊</div><div class="tool-info"><div class="tool-name">Excel/CSV</div><div class="tool-desc">CSV文件预览与编辑</div></div></div>
+<div class="tool-card" data-cat="file" data-id="txtEncode" data-name="文本编码" onclick="openTool('file','txtEncode')"><div class="tool-icon icon-teal">🔤</div><div class="tool-info"><div class="tool-name">文本编码</div><div class="tool-desc">查看和转换文本编码</div></div></div>
+<div class="tool-card" data-cat="file" data-id="csvJson" data-name="CSV转JSON" onclick="openTool('file','csvJson')"><div class="tool-icon icon-orange">🔄</div><div class="tool-info"><div class="tool-name">CSV转JSON</div><div class="tool-desc">CSV格式与JSON互转</div></div></div>
+<div class="tool-card" data-cat="file" data-id="svgPng" data-name="SVG转PNG" onclick="openTool('file','svgPng')"><div class="tool-icon icon-indigo">🖼️</div><div class="tool-info"><div class="tool-name">SVG转PNG</div><div class="tool-desc">SVG矢量图转位图</div></div></div>
+</div></div>
+
+<div class="tool-group" data-cat="util"><div class="section-title"><span class="icon">🔧</span>实用工具</div><div class="tools-grid">
+<div class="tool-card" data-cat="util" data-id="calculator" data-name="计算器" onclick="openTool('util','calculator')"><div class="tool-icon icon-blue">🧮</div><div class="tool-info"><div class="tool-name">计算器</div><div class="tool-desc">多功能科学计算器</div></div></div>
+<div class="tool-card" data-cat="util" data-id="stopwatch" data-name="秒表" onclick="openTool('util','stopwatch')"><div class="tool-icon icon-orange">⏱️</div><div class="tool-info"><div class="tool-name">秒表</div><div class="tool-desc">高精度计时秒表</div></div></div>
+<div class="tool-card" data-cat="util" data-id="countdown" data-name="倒计时" onclick="openTool('util','countdown')"><div class="tool-icon icon-red">⏳</div><div class="tool-info"><div class="tool-name">倒计时</div><div class="tool-desc">自定义倒计时器</div></div></div>
+<div class="tool-card" data-cat="util" data-id="unitConvert" data-name="单位转换" onclick="openTool('util','unitConvert')"><div class="tool-icon icon-green">📏</div><div class="tool-info"><div class="tool-name">单位转换</div><div class="tool-desc">长度重量温度等单位换算</div></div></div>
+<div class="tool-card" data-cat="util" data-id="exchangeRate" data-name="汇率转换" onclick="openTool('util','exchangeRate')"><div class="tool-icon icon-teal">💱</div><div class="tool-info"><div class="tool-name">汇率转换</div><div class="tool-desc">常用货币汇率换算</div></div></div>
+<div class="tool-card" data-cat="util" data-id="colorConvert" data-name="颜色转换" onclick="openTool('util','colorConvert')"><div class="tool-icon icon-purple">🎨</div><div class="tool-info"><div class="tool-name">颜色转换</div><div class="tool-desc">HEX/RGB/HSL颜色互转</div></div></div>
+<div class="tool-card" data-cat="util" data-id="barcode" data-name="条形码" onclick="openTool('util','barcode')"><div class="tool-icon icon-indigo">📊</div><div class="tool-info"><div class="tool-name">条形码</div><div class="tool-desc">生成EAN-13条形码</div></div></div>
+<div class="tool-card" data-cat="util" data-id="qrcode" data-name="二维码" onclick="openTool('util','qrcode')"><div class="tool-icon icon-blue">📱</div><div class="tool-info"><div class="tool-name">二维码</div><div class="tool-desc">在线生成二维码</div></div></div>
+<div class="tool-card" data-cat="util" data-id="ipInfo" data-name="IP查询" onclick="openTool('util','ipInfo')"><div class="tool-icon icon-green">🌐</div><div class="tool-info"><div class="tool-name">IP查询</div><div class="tool-desc">查看本机IP地址信息</div></div></div>
+<div class="tool-card" data-cat="util" data-id="markdown" data-name="Markdown" onclick="openTool('util','markdown')"><div class="tool-icon icon-purple">📝</div><div class="tool-info"><div class="tool-name">Markdown</div><div class="tool-desc">Markdown编辑器与预览</div></div></div>
+<div class="tool-card" data-cat="util" data-id="bmi" data-name="BMI计算" onclick="openTool('util','bmi')"><div class="tool-icon icon-pink">⚖️</div><div class="tool-info"><div class="tool-name">BMI计算</div><div class="tool-desc">身体质量指数计算</div></div></div>
+<div class="tool-card" data-cat="util" data-id="randomNum" data-name="随机数" onclick="openTool('util','randomNum')"><div class="tool-icon icon-orange">🎲</div><div class="tool-info"><div class="tool-name">随机数</div><div class="tool-desc">指定范围的随机数生成</div></div></div>
+<div class="tool-card" data-cat="util" data-id="areaCalc" data-name="面积计算" onclick="openTool('util','areaCalc')"><div class="tool-icon icon-teal">📐</div><div class="tool-info"><div class="tool-name">面积计算</div><div class="tool-desc">各种图形面积计算</div></div></div>
+<div class="tool-card" data-cat="util" data-id="dateDiff" data-name="日期差" onclick="openTool('util','dateDiff')"><div class="tool-icon icon-blue">📅</div><div class="tool-info"><div class="tool-name">日期差</div><div class="tool-desc">计算两个日期的间隔</div></div></div>
+<div class="tool-card" data-cat="util" data-id="percent" data-name="百分比" onclick="openTool('util','percent')"><div class="tool-icon icon-green">➗</div><div class="tool-info"><div class="tool-name">百分比</div><div class="tool-desc">百分比计算工具</div></div></div>
+<div class="tool-card" data-cat="util" data-id="numberBase" data-name="进制转换" onclick="openTool('util','numberBase')"><div class="tool-icon icon-indigo">🔢</div><div class="tool-info"><div class="tool-name">进制转换</div><div class="tool-desc">二八十六进制互转</div></div></div>
+</div></div>
+<div class="tool-group" data-cat="life"><div class="section-title"><span class="icon">🌱</span>生活工具</div><div class="tools-grid">
+<div class="tool-card" data-cat="life" data-id="accounting" data-name="记账本" onclick="openTool('life','accounting')"><div class="tool-icon icon-green">💰</div><div class="tool-info"><div class="tool-name">记账本</div><div class="tool-desc">简易个人记账管理</div></div></div>
+<div class="tool-card" data-cat="life" data-id="todo" data-name="待办事项" onclick="openTool('life','todo')"><div class="tool-icon icon-blue">✅</div><div class="tool-info"><div class="tool-name">待办事项</div><div class="tool-desc">管理每日待办任务</div></div></div>
+<div class="tool-card" data-cat="life" data-id="notepad" data-name="便签本" onclick="openTool('life','notepad')"><div class="tool-icon icon-orange">📌</div><div class="tool-info"><div class="tool-name">便签本</div><div class="tool-desc">快速记录便签笔记</div></div></div>
+<div class="tool-card" data-cat="life" data-id="music" data-name="白噪音" onclick="openTool('life','music')"><div class="tool-icon icon-purple">🎶</div><div class="tool-info"><div class="tool-name">白噪音</div><div class="tool-desc">放松身心的白噪音</div></div></div>
+<div class="tool-card" data-cat="life" data-id="pomodoro" data-name="番茄钟" onclick="openTool('life','pomodoro')"><div class="tool-icon icon-red">🍅</div><div class="tool-info"><div class="tool-name">番茄钟</div><div class="tool-desc">番茄工作法计时器</div></div></div>
+<div class="tool-card" data-cat="life" data-id="water" data-name="喝水提醒" onclick="openTool('life','water')"><div class="tool-icon icon-blue">💧</div><div class="tool-info"><div class="tool-name">喝水提醒</div><div class="tool-desc">每日饮水记录与提醒</div></div></div>
+<div class="tool-card" data-cat="life" data-id="bio" data-name="生物钟" onclick="openTool('life','bio')"><div class="tool-icon icon-teal">🕐</div><div class="tool-info"><div class="tool-name">生物钟</div><div class="tool-desc">人体生物节律查询</div></div></div>
+<div class="tool-card" data-cat="life" data-id="loan" data-name="贷款计算" onclick="openTool('life','loan')"><div class="tool-icon icon-indigo">🏦</div><div class="tool-info"><div class="tool-name">贷款计算</div><div class="tool-desc">房贷车贷月供计算</div></div></div>
+</div></div>
+
+<div class="tool-group" data-cat="dev"><div class="section-title"><span class="icon">💻</span>开发工具</div><div class="tools-grid">
+<div class="tool-card" data-cat="dev" data-id="htmlEscape" data-name="HTML转义" onclick="openTool('dev','htmlEscape')"><div class="tool-icon icon-orange">&lt;&gt;</div><div class="tool-info"><div class="tool-name">HTML转义</div><div class="tool-desc">HTML特殊字符转义与反转义</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="cssGradient" data-name="CSS渐变" onclick="openTool('dev','cssGradient')"><div class="tool-icon icon-purple">🎨</div><div class="tool-info"><div class="tool-name">CSS渐变</div><div class="tool-desc">可视化CSS渐变代码生成</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="boxShadow" data-name="阴影生成" onclick="openTool('dev','boxShadow')"><div class="tool-icon icon-indigo">🪄</div><div class="tool-info"><div class="tool-name">阴影生成</div><div class="tool-desc">CSS box-shadow代码生成</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="charCode" data-name="字符编码" onclick="openTool('dev','charCode')"><div class="tool-icon icon-blue">🔤</div><div class="tool-info"><div class="tool-name">字符编码</div><div class="tool-desc">字符与编码值互查</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="cronExp" data-name="Cron" onclick="openTool('dev','cronExp')"><div class="tool-icon icon-green">⏰</div><div class="tool-info"><div class="tool-name">Cron</div><div class="tool-desc">Cron表达式生成与解释</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="jwtDecode" data-name="JWT解码" onclick="openTool('dev','jwtDecode')"><div class="tool-icon icon-orange">🔓</div><div class="tool-info"><div class="tool-name">JWT解码</div><div class="tool-desc">JWT Token解析查看</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="sqlFormat" data-name="SQL格式化" onclick="openTool('dev','sqlFormat')"><div class="tool-icon icon-teal">🗃️</div><div class="tool-info"><div class="tool-name">SQL格式化</div><div class="tool-desc">SQL语句美化格式化</div></div></div>
+<div class="tool-card" data-cat="dev" data-id="chmod" data-name="权限计算" onclick="openTool('dev','chmod')"><div class="tool-icon icon-red">🔒</div><div class="tool-info"><div class="tool-name">权限计算</div><div class="tool-desc">Linux文件权限计算</div></div></div>
+</div></div>
+
+<div class="tool-group" data-cat="game"><div class="section-title"><span class="icon">🎮</span>趣味小游戏</div><div class="tools-grid">
+<div class="tool-card" data-cat="game" data-id="game2048" data-name="2048" onclick="openTool('game','game2048')"><div class="tool-icon icon-orange">🔢</div><div class="tool-info"><div class="tool-name">2048</div><div class="tool-desc">经典数字合并益智游戏</div></div></div>
+<div class="tool-card" data-cat="game" data-id="minesweeper" data-name="扫雷" onclick="openTool('game','minesweeper')"><div class="tool-icon icon-red">💣</div><div class="tool-info"><div class="tool-name">扫雷</div><div class="tool-desc">经典扫雷益智游戏</div></div></div>
+<div class="tool-card" data-cat="game" data-id="tictactoe" data-name="井字棋" onclick="openTool('game','tictactoe')"><div class="tool-icon icon-blue">❌</div><div class="tool-info"><div class="tool-name">井字棋</div><div class="tool-desc">经典三子棋对弈游戏</div></div></div>
+<div class="tool-card" data-cat="game" data-id="snake" data-name="贪吃蛇" onclick="openTool('game','snake')"><div class="tool-icon icon-green">🐍</div><div class="tool-info"><div class="tool-name">贪吃蛇</div><div class="tool-desc">经典贪吃蛇小游戏</div></div></div>
+<div class="tool-card" data-cat="game" data-id="whack" data-name="打地鼠" onclick="openTool('game','whack')"><div class="tool-icon icon-orange">🔨</div><div class="tool-info"><div class="tool-name">打地鼠</div><div class="tool-desc">经典打地鼠反应力游戏</div></div></div>
+<div class="tool-card" data-cat="game" data-id="memory" data-name="记忆翻牌" onclick="openTool('game','memory')"><div class="tool-icon icon-purple">🃏</div><div class="tool-info"><div class="tool-name">记忆翻牌</div><div class="tool-desc">记忆力翻牌配对游戏</div></div></div>
+</div></div>
+</main>
+
+<footer class="footer">
+<h3>☕ 请作者喝一杯咖啡</h3>
+<p>如果觉得好用，欢迎请我喝杯咖啡~</p>
+<div class="donate-area">
+<div><img class="donate-img" src="wechat.jpg" alt="微信支付" onerror="this.style.display='none'"><div class="donate-label">微信支付</div></div>
+<div><img class="donate-img" src="alipay.jpg" alt="支付宝" onerror="this.style.display='none'"><div class="donate-label">支付宝</div></div>
+</div>
+<div class="footer-credit">Made with ❤️ by 我变芒果 · 2026届高考生 · 考完了闲着没事干，做了这个工具箱</div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+<div class="modal">
+<div class="modal-header"><h2 id="modalTitle">工具</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const linkMap={baidu:'https://www.baidu.com',bilibili:'https://www.bilibili.com',douyin:'https://www.douyin.com',zhihu:'https://www.zhihu.com',taobao:'https://www.taobao.com',douban:'https://www.douban.com',weibo:'https://weibo.com',googletrans:'https://translate.google.com',notion:'https://www.notion.so',zhipu:'https://chatglm.cn',youtube:'https://www.youtube.com',github:'https://github.com',chatgpt:'https://chat.openai.com',qqvideo:'https://v.qq.com',jd:'https://www.jd.com',xiaohongshu:'https://www.xiaohongshu.com',netease_music:'https://music.163.com',pdd:'https://www.pinduoduo.com',meituan:'https://www.meituan.com',zhihu_hot:'https://www.zhihu.com/hot'};
+
+function $(s){return document.querySelector(s)}
+function $$(s){return document.querySelectorAll(s)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function copyText(text){navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板')).catch(()=>toast('复制失败'))}
+
+function doSearch(){
+  const q=$('#heroSearch').value.trim().toLowerCase();
+  if(!q){showAll();return}
+  $$('.tool-group').forEach(g=>{
+    if(g.dataset.cat==='links'){g.style.display='none';return}
+    let any=false;
+    g.querySelectorAll('.tool-card').forEach(c=>{
+      const match=c.dataset.name.toLowerCase().includes(q)||c.querySelector('.tool-desc').textContent.toLowerCase().includes(q);
+      c.style.display=match?'':'none';if(match)any=true;
+    });
+    g.style.display=any?'':'none';
+  });
+}
+$('#heroSearch').addEventListener('input',doSearch);
+
+function showAll(){$$('.tool-group').forEach(g=>{g.style.display='';g.querySelectorAll('.tool-card').forEach(c=>c.style.display='');})}
+function filterCat(cat){
+  $$('.cat-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  if(cat==='all'){showAll();return}
+  $$('.tool-group').forEach(g=>{g.style.display=g.dataset.cat===cat?'':'none';g.querySelectorAll('.tool-card').forEach(c=>c.style.display='');});
+}
+document.addEventListener('click',e=>{if(e.target.classList.contains('cat-btn'))filterCat(e.target.dataset.cat)});
+
+function openModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modalOverlay').classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){$('#modalOverlay').classList.remove('show');document.body.style.overflow='';if(window._gi){window._gi.forEach(clearInterval);window._gi=[];}if(window._gr){window._gr.forEach(cancelAnimationFrame);window._gr=[];}}
+function closeModalOutside(e){if(e.target===$('#modalOverlay'))closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function openTool(cat,id){
+  if(cat==='links'){if(linkMap[id])window.open(linkMap[id],'_blank');return}
+  const fn=toolFuncs[id];if(fn)fn();else openModal('工具','<p>工具开发中...</p>');
+}
+const toolFuncs={};
+</script>
+<script>
+// ===== 文字工具 =====
+toolFuncs.textCount=function(){
+  openModal('字数统计',`
+  <textarea id="tcI" placeholder="输入或粘贴文本..." oninput="doTC()">万能工具箱，免费在线工具集。</textarea>
+  <div class="stat-grid"><div class="stat-item"><div class="stat-value" id="tcC1">0</div><div class="stat-label">总字符</div></div><div class="stat-item"><div class="stat-value" id="tcC2">0</div><div class="stat-label">不含空格</div></div><div class="stat-item"><div class="stat-value" id="tcC3">0</div><div class="stat-label">英文词数</div></div><div class="stat-item"><div class="stat-value" id="tcC4">0</div><div class="stat-label">中文字数</div></div><div class="stat-item"><div class="stat-value" id="tcC5">0</div><div class="stat-label">行数</div></div><div class="stat-item"><div class="stat-value" id="tcC6">0</div><div class="stat-label">字节(UTF8)</div></div></div>`);
+  doTC();
+};
+function doTC(){const t=$('#tcI').value;$('#tcC1').textContent=t.length;$('#tcC2').textContent=t.replace(/\s/g,'').length;$('#tcC3').textContent=t.trim()?t.trim().split(/\s+/).length:0;$('#tcC4').textContent=(t.match(/[\u4e00-\u9fff]/g)||[]).length;$('#tcC5').textContent=t?t.split('\n').length:0;$('#tcC6').textContent=new Blob([t]).size}
+
+toolFuncs.textCase=function(){
+  openModal('大小写转换',`
+  <textarea id="tcI2" placeholder="输入英文文本...">Hello World Test</textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="$('#tcO2').value=$('#tcI2').value.toUpperCase()">大写</button><button class="btn btn-primary" onclick="$('#tcO2').value=$('#tcI2').value.toLowerCase()">小写</button><button class="btn btn-primary" onclick="$('#tcO2').value=$('#tcI2').value.replace(/\b\w/g,c=>c.toUpperCase())">首字母大写</button><button class="btn btn-secondary" onclick="copyText($('#tcO2').value)">复制</button></div>
+  <label>结果</label><textarea id="tcO2" rows="3"></textarea>`);
+};
+
+toolFuncs.jsonFormat=function(){
+  openModal('JSON格式化',`
+  <textarea id="jfI" placeholder="粘贴JSON..." rows="6">{}</textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="try{$('#jfO').textContent=JSON.stringify(JSON.parse($('#jfI').value),null,2)}catch(e){$('#jfO').textContent='❌ JSON错误: '+e.message}">美化</button><button class="btn btn-primary" onclick="try{$('#jfO').textContent=JSON.stringify(JSON.parse($('#jfI').value))}catch(e){$('#jfO').textContent='❌ JSON错误'}">压缩</button><button class="btn btn-secondary" onclick="copyText($('#jfO').textContent)">复制</button></div>
+  <div class="result-box" id="jfO"></div>`);
+};
+
+toolFuncs.base64=function(){
+  openModal('Base64编解码',`
+  <textarea id="b64I" placeholder="输入文本或Base64..."></textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="try{$('#b64O').textContent=btoa(unescape(encodeURIComponent($('#b64I').value)))}catch(e){$('#b64O').textContent='编码错误'}">编码</button><button class="btn btn-primary" onclick="try{$('#b64O').textContent=decodeURIComponent(escape(atob($('#b64I').value)))}catch(e){$('#b64O').textContent='解码错误'}">解码</button><button class="btn btn-secondary" onclick="copyText($('#b64O').textContent)">复制</button></div>
+  <div class="result-box" id="b64O"></div>`);
+};
+
+toolFuncs.urlEncode=function(){
+  openModal('URL编解码',`
+  <textarea id="ueI" placeholder="输入文本或编码后的URL...">https://example.com/搜索?q=你好</textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="$('#ueO').textContent=encodeURIComponent($('#ueI').value)">编码</button><button class="btn btn-primary" onclick="$('#ueO').textContent=decodeURIComponent($('#ueI').value)">解码</button><button class="btn btn-secondary" onclick="copyText($('#ueO').textContent)">复制</button></div>
+  <div class="result-box" id="ueO"></div>`);
+};
+
+toolFuncs.hashGen=function(){
+  openModal('哈希生成',`<textarea id="hgI" placeholder="输入文本..." oninput="doHG()">万能工具箱</textarea><div class="result-box" id="hgO" style="font-family:monospace;font-size:.82rem"></div>`);
+  doHG();
+};
+function doHG(){const msg=$('#hgI').value;if(!msg){$('#hgO').textContent='';return}const enc=new TextEncoder();async function sha(a){const b=await crypto.subtle.digest(a,enc.encode(msg));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}Promise.all(['SHA-1','SHA-256','SHA-384','SHA-512'].map(sha)).then(([a,b,c,d])=>{$('#hgO').innerHTML='<b>SHA-1:</b>    '+a+'\n<b>SHA-256:</b> '+b+'\n<b>SHA-384:</b> '+c+'\n<b>SHA-512:</b> '+d})}
+
+toolFuncs.passwordGen=function(){
+  openModal('密码生成',`
+  <div class="tool-row"><label>长度</label><input type="number" id="pgL" value="16" min="4" max="64"></div>
+  <div class="btn-group"><label style="font-weight:400;display:flex;align-items:center;gap:4px"><input type="checkbox" id="pgU" checked>大写</label><label style="font-weight:400;display:flex;align-items:center;gap:4px"><input type="checkbox" id="pgLo" checked>小写</label><label style="font-weight:400;display:flex;align-items:center;gap:4px"><input type="checkbox" id="pgN" checked>数字</label><label style="font-weight:400;display:flex;align-items:center;gap:4px"><input type="checkbox" id="pgS" checked>符号</label></div>
+  <div class="btn-group"><button class="btn btn-primary" onclick="doPG()">生成密码</button><button class="btn btn-secondary" onclick="copyText($('#pgO').textContent)">复制</button></div>
+  <div class="result-box" id="pgO" style="font-family:monospace;font-size:1.1rem;letter-spacing:1px"></div>`);
+};
+function doPG(){let c='';if($('#pgU').checked)c+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';if($('#pgLo').checked)c+='abcdefghijklmnopqrstuvwxyz';if($('#pgN').checked)c+='0123456789';if($('#pgS').checked)c+='!@#$%^&*()_+-=[]{}|;:,.<>?';if(!c){toast('请选择字符类型');return}const n=parseInt($('#pgL').value)||16,a=new Uint32Array(n);crypto.getRandomValues(a);let p='';for(let i=0;i<n;i++)p+=c[a[i]%c.length];$('#pgO').textContent=p}
+
+toolFuncs.loremIpsum=function(){
+  openModal('随机文本',`
+  <div class="tool-row"><label>段落数</label><input type="number" id="liN" value="3" min="1" max="20"><button class="btn btn-primary" onclick="doLI()">生成</button></div>
+  <div class="btn-group"><button class="btn btn-secondary" onclick="copyText($('#liO').textContent)">复制</button></div>
+  <div class="result-box" id="liO"></div>`);
+};
+function doLI(){const w='Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur'.split(' '),ps=[],n=parseInt($('#liN').value)||3;for(let p=0;p<n;p++){let a=[],c=40+Math.floor(Math.random()*40);for(let i=0;i<c;i++)a.push(w[Math.floor(Math.random()*w.length)]);a[0]=a[0][0].toUpperCase()+a[0].slice(1);ps.push(a.join(' ')+'.')}$('#liO').textContent=ps.join('\n\n')}
+
+toolFuncs.unicode=function(){
+  openModal('Unicode转换',`
+  <textarea id="uniI" placeholder="输入字符或Unicode编码...">你好世界</textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="$('#uniO').textContent=Array.from($('#uniI').value).map(c=>'\\\\u'+c.codePointAt(0).toString(16).padStart(4,'0')).join('')">转Unicode</button><button class="btn btn-primary" onclick="try{$('#uniO').textContent=$('#uniI').value.replace(/\\\\u([0-9a-fA-F]{4,6})/g,(_,h)=>String.fromCodePoint(parseInt(h,16)))}catch(e){$('#uniO').textContent='错误'}">转中文</button><button class="btn btn-secondary" onclick="copyText($('#uniO').textContent)">复制</button></div>
+  <div class="result-box" id="uniO"></div>`);
+};
+
+toolFuncs.textDiff=function(){
+  openModal('文本对比',`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>文本A</label><textarea id="diA" rows="4">Hello World\nLine 2</textarea></div><div><label>文本B</label><textarea id="diB" rows="4">Hello World\nLine two</textarea></div></div>
+  <button class="btn btn-primary" onclick="doDI()">对比</button><div class="result-box" id="diO" style="margin-top:16px"></div>`);
+};
+function doDI(){const a=$('#diA').value.split('\n'),b=$('#diB').value.split('\n'),mx=Math.max(a.length,b.length);let h='';for(let i=0;i<mx;i++){const la=a[i]||'',lb=b[i]||'',cls=la===lb?'':'background:#fef3c7;color:#92400e;';h+=`<div style="padding:4px 8px;${cls}">L${i+1}: ${la===lb?'✓ 相同':'✗ 不同 "'+la+'" vs "'+lb+'"'}</div>`}$('#diO').innerHTML=h}
+
+toolFuncs.regex=function(){
+  openModal('正则测试',`
+  <div class="tool-row"><label>正则</label><input type="text" id="reP" value="\\d+" placeholder="输入正则..."></div>
+  <div class="tool-row"><label>标志</label><input type="text" id="reF" value="g" style="width:80px;flex:none"><button class="btn btn-primary" onclick="doRE()">测试</button></div>
+  <label>测试文本</label><textarea id="reT" rows="3">Hello 123 World 456</textarea>
+  <div class="result-box" id="reO"></div>`);
+};
+function doRE(){try{const r=new RegExp($('#reP').value,$('#reF').value),t=$('#reT').value,m=[...t.matchAll(r)];if(!m.length){$('#reO').innerHTML='<span style="color:var(--text-light)">无匹配</span>';return}let h=`<b>共 ${m.length} 个匹配：</b>\n`;m.forEach((x,i)=>{h+=`${i+1}. "${x[0]}" (位置: ${x.index})\n`});$('#reO').textContent=h}catch(e){$('#reO').textContent='正则错误: '+e.message}}
+
+toolFuncs.timestamp=function(){
+  const now=Math.floor(Date.now()/1000);
+  openModal('时间戳转换',`
+  <div class="stat-grid"><div class="stat-item"><div class="stat-value" id="tsN" style="font-size:1rem">${now}</div><div class="stat-label">当前时间戳(秒)</div></div><div class="stat-item"><div class="stat-value" id="tsNMs" style="font-size:1rem">${Date.now()}</div><div class="stat-label">当前时间戳(毫秒)</div></div></div>
+  <div class="divider"></div>
+  <label>时间戳→日期</label><div class="tool-row"><input type="text" id="tsI" placeholder="输入时间戳"><button class="btn btn-primary" onclick="let t=parseInt($('#tsI').value);if(!t){toast('请输入时间戳');return}if(t<1e12)t*=1000;$('#tsO1').textContent=new Date(t).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',weekday:'long'})">转换</button></div>
+  <div class="result-box" id="tsO1"></div>
+  <div class="divider"></div>
+  <label>日期→时间戳</label><div class="tool-row"><input type="text" id="dtI" placeholder="2026-06-26 12:00:00"><button class="btn btn-primary" onclick="const d=new Date($('#dtI').value.replace(/-/g,'/'));if(isNaN(d)){toast('格式错误');return}$('#tsO2').textContent='秒: '+Math.floor(d.getTime()/1000)+'\n毫秒: '+d.getTime()">转换</button></div>
+  <div class="result-box" id="tsO2"></div>`);
+  const iv=setInterval(()=>{$('#tsN').textContent=Math.floor(Date.now()/1000);$('#tsNMs').textContent=Date.now()},1000);
+  if(!window._gi)window._gi=[];window._gi.push(iv);
+};
+</script>
+<script>
+// ===== 图片工具 =====
+function imgToolCommon(title,processFn,extraHtml){
+  openModal(title,`<div style="text-align:center;margin-bottom:16px"><input type="file" accept="image/*" id="imgFI" onchange="handleImgUp()" style="display:none"><label for="imgFI" class="btn btn-primary" style="cursor:pointer">选择图片</label><span style="margin-left:12px;color:var(--text-light);font-size:.85rem" id="imgFN">未选择</span></div>${extraHtml||''}<div style="text-align:center;margin-bottom:16px"><canvas id="imgC" style="max-width:100%;border-radius:8px;display:none;border:1px solid var(--border)"></canvas></div><div class="btn-group" id="imgBG" style="display:none"><button class="btn btn-primary" id="imgPB" onclick="processImgTool()">处理</button><button class="btn btn-success" id="imgDB" onclick="dlCanvas()" style="display:none">下载</button></div>`);
+  window._imgPF=processFn;
+}
+function handleImgUp(){const f=$('#imgFI').files[0];if(!f)return;$('#imgFN').textContent=f.name+' ('+Math.round(f.size/1024)+'KB)';const img=new Image();img.onload=function(){const c=$('#imgC');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);c.style.display='block';$('#imgBG').style.display='flex'};img.src=URL.createObjectURL(f)}
+function dlCanvas(){const c=$('#imgC'),a=document.createElement('a');a.download='processed.png';a.href=c.toDataURL('image/png');a.click()}
+function processImgTool(){if(window._imgPF)window._imgPF()}
+
+toolFuncs.imageResize=function(){imgToolCommon('图片缩放',function(){const c=$('#imgC'),x=c.getContext('2d'),w=parseInt(prompt('目标宽度:',c.width)),h=parseInt(prompt('目标高度:',c.height));if(!w||!h)return;const t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);c.width=w;c.height=h;x.drawImage(t,0,0,t.width,t.height,0,0,w,h);$('#imgDB').style.display='inline-flex'})};
+
+toolFuncs.imageConvert=function(){imgToolCommon('格式转换',null,`<div class="tool-row" style="justify-content:center"><label style="margin:0;display:flex;align-items:center;gap:8px;font-weight:400">格式：<select id="imgFmt" style="width:100px;margin:0;padding:8px 12px"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select><input type="number" id="imgQ" value="92" min="1" max="100" style="width:70px;margin:0;padding:8px" placeholder="质量"></label></div>`);$('#imgPB').textContent='转换下载';window._imgPF=function(){const a=document.createElement('a');a.download='converted.'+$('#imgFmt').value.split('/')[1];a.href=$('#imgC').toDataURL($('#imgFmt').value,parseInt($('#imgQ').value)/100);a.click()}};
+
+toolFuncs.imageCompress=function(){imgToolCommon('图片压缩',null,`<div class="tool-row" style="justify-content:center"><label style="margin:0;display:flex;align-items:center;gap:8px;font-weight:400">质量：<input type="range" id="compQ" min="10" max="100" value="70" style="width:200px" oninput="$('#compQV').textContent=this.value+'%'"><span id="compQV">70%</span></label></div>`);window._imgPF=function(){const a=document.createElement('a');a.download='compressed.jpg';a.href=$('#imgC').toDataURL('image/jpeg',parseInt($('#compQ').value)/100);a.click();toast('压缩下载完成')}};
+
+toolFuncs.imageCrop=function(){imgToolCommon('图片裁剪',function(){const c=$('#imgC'),x=c.getContext('2d'),cx=parseInt(prompt('X:',0))||0,cy=parseInt(prompt('Y:',0))||0,cw=parseInt(prompt('宽:',c.width))||c.width,ch=parseInt(prompt('高:',c.height))||c.height;const d=x.getImageData(cx,cy,cw,ch);c.width=cw;c.height=ch;x.putImageData(d,0,0);$('#imgDB').style.display='inline-flex'})};
+
+toolFuncs.imageRotate=function(){imgToolCommon('旋转翻转',null,`<div class="btn-group" style="justify-content:center"><button class="btn btn-primary" onclick="rotImg(90)">顺90°</button><button class="btn btn-primary" onclick="rotImg(-90)">逆90°</button><button class="btn btn-primary" onclick="rotImg(180)">180°</button><button class="btn btn-secondary" onclick="flipImg('h')">水平</button><button class="btn btn-secondary" onclick="flipImg('v')">垂直</button></div>`);window._imgPF=function(){}};
+function rotImg(d){const c=$('#imgC'),x=c.getContext('2d'),t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);if(Math.abs(d)===90){c.width=t.height;c.height=t.width}x.save();x.translate(c.width/2,c.height/2);x.rotate(d*Math.PI/180);x.drawImage(t,-t.width/2,-t.height/2);x.restore();$('#imgDB').style.display='inline-flex'}
+function flipImg(dir){const c=$('#imgC'),x=c.getContext('2d'),t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);x.save();if(dir==='h'){x.translate(c.width,0);x.scale(-1,1)}else{x.translate(0,c.height);x.scale(1,-1)}x.drawImage(t,0,0);x.restore();$('#imgDB').style.display='inline-flex'}
+
+toolFuncs.imageGray=function(){imgToolCommon('黑白滤镜',function(){const c=$('#imgC'),x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const g=d.data[i]*.299+d.data[i+1]*.587+d.data[i+2]*.114;d.data[i]=d.data[i+1]=d.data[i+2]=g}x.putImageData(d,0,0);$('#imgDB').style.display='inline-flex'})};
+
+toolFuncs.imageBlur=function(){imgToolCommon('模糊滤镜',null,`<div class="tool-row" style="justify-content:center"><label style="margin:0;font-weight:400">强度：<input type="range" id="blurR" min="1" max="20" value="5" style="width:150px" oninput="$('#blurRV').textContent=this.value+'px'"><span id="blurRV">5px</span></label></div>`);window._imgPF=function(){const c=$('#imgC'),x=c.getContext('2d'),r=parseInt($('#blurR').value);x.filter='blur('+r+'px)';x.drawImage(c,0,0);x.filter='none';$('#imgDB').style.display='inline-flex'}};
+
+toolFuncs.imageWatermark=function(){imgToolCommon('文字水印',null,`<div class="tool-row"><input type="text" id="wmT" value="万能工具箱" placeholder="水印文字" style="flex:2"><input type="number" id="wmS" value="40" style="flex:0 0 80px" placeholder="字号"></div>`);window._imgPF=function(){const c=$('#imgC'),x=c.getContext('2d'),t=$('#wmT').value||'水印',s=parseInt($('#wmS').value)||40;x.save();x.font='bold '+s+'px Inter,sans-serif';x.fillStyle='rgba(255,255,255,0.5)';x.textAlign='center';x.textBaseline='middle';x.rotate(-Math.PI/6);for(let y=-c.height;y<c.height*2;y+=s*3)for(let i=-c.width;i<c.width*2;i+=s*6)x.fillText(t,i,y);x.restore();$('#imgDB').style.display='inline-flex'}};
+
+toolFuncs.colorPicker=function(){
+  openModal('取色器',`<div style="text-align:center"><canvas id="cpC" width="400" height="300" style="max-width:100%;background:#f8fafc;border-radius:8px;border:1px solid var(--border)"></canvas></div><div class="tool-row" style="justify-content:center"><input type="file" accept="image/*" id="cpF" onchange="loadCP()" style="display:none"><label for="cpF" class="btn btn-secondary" style="cursor:pointer">加载图片</label><div style="display:flex;align-items:center;gap:8px"><div id="cpP" style="width:40px;height:40px;border-radius:8px;border:2px solid var(--border);background:#fff"></div><input type="text" id="cpV" value="#ffffff" readonly style="width:120px;margin:0;text-align:center;font-family:monospace"><button class="btn btn-primary" onclick="copyText($('#cpV').value)">复制</button></div></div>`);
+  const c=$('#cpC'),x=c.getContext('2d'),g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,'#ff0000');g.addColorStop(0.25,'#ffff00');g.addColorStop(0.5,'#00ff00');g.addColorStop(0.75,'#00ffff');g.addColorStop(1,'#0000ff');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  c.addEventListener('click',function(e){const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*(c.width/r.width),py=(e.clientY-r.top)*(c.height/r.height),p=x.getImageData(px,py,1,1).data,h='#'+[p[0],p[1],p[2]].map(v=>v.toString(16).padStart(2,'0')).join('');$('#cpV').value=h;$('#cpP').style.background=h});
+};
+function loadCP(){const f=$('#cpF').files[0];if(!f)return;const img=new Image();img.onload=function(){const c=$('#cpC');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0)};img.src=URL.createObjectURL(f)}
+
+toolFuncs.imageToBase64=function(){
+  openModal('图片转Base64',`<div style="text-align:center;margin-bottom:16px"><input type="file" accept="image/*" id="b64IF" style="display:none"><label for="b64IF" class="btn btn-primary" style="cursor:pointer">选择图片</label></div><div class="btn-group"><button class="btn btn-secondary" onclick="copyText($('#b64IO').value)">复制Base64</button></div><textarea id="b64IO" rows="6" readonly placeholder="Base64编码..."></textarea>`);
+  $('#b64IF').addEventListener('change',function(){const f=this.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{$('#b64IO').value=e.target.result};r.readAsDataURL(f)});
+};
+
+toolFuncs.colorPalette=function(){
+  openModal('调色板',`<div style="text-align:center;margin-bottom:16px"><input type="file" accept="image/*" id="palF" style="display:none"><label for="palF" class="btn btn-primary" style="cursor:pointer">加载图片提取配色</label></div><div class="palette-colors" id="palC"></div>`);
+  $('#palF').addEventListener('change',function(){const f=this.files[0];if(!f)return;const img=new Image();img.onload=function(){const c=document.createElement('canvas'),sz=50;c.width=sz;c.height=sz;c.getContext('2d').drawImage(img,0,0,sz,sz);const d=c.getContext('2d').getImageData(0,0,sz,sz).data,cols={};for(let i=0;i<d.length;i+=16){const r=Math.round(d[i]/32)*32,g=Math.round(d[i+1]/32)*32,b=Math.round(d[i+2]/32)*32,h='#'+r.toString(16).padStart(2,'0')+g.toString(16).padStart(2,'0')+b.toString(16).padStart(2,'0');cols[h]=(cols[h]||0)+1}const s=Object.entries(cols).sort((a,b)=>b[1]-a[1]).slice(0,8);$('#palC').innerHTML=s.map(([c])=>'<div class="palette-swatch" style="background:'+c+'" onclick="copyText(\''+c+'\')" title="'+c+'"></div>').join('')};img.src=URL.createObjectURL(f)});
+};
+
+toolFuncs.gradient=function(){
+  openModal('CSS渐变生成',`<div class="tool-row"><label style="margin:0;font-weight:400">色1：<input type="color" id="grd1" value="#6366f1" style="width:50px;height:36px;border:none;padding:0;cursor:pointer" oninput="updGrd()"></label><label style="margin:0;font-weight:400">色2：<input type="color" id="grd2" value="#8b5cf6" style="width:50px;height:36px;border:none;padding:0;cursor:pointer" oninput="updGrd()"></label><select id="grdT" onchange="updGrd()" style="padding:8px;width:120px"><option value="linear">线性</option><option value="radial">径向</option></select><input type="number" id="grdD" value="135" min="0" max="360" style="width:70px;padding:8px" oninput="updGrd()"></div><canvas id="grdCv" width="600" height="200" style="width:100%;margin-bottom:16px"></canvas><label>CSS代码</label><div class="result-box" id="grdCd" style="cursor:pointer" onclick="copyText(this.textContent)"></div>`);
+  setTimeout(updGrd,50);
+};
+function updGrd(){const c1=$('#grd1').value,c2=$('#grd2').value,tp=$('#grdT').value,dg=$('#grdD').value,c=$('#grdCv'),x=c.getContext('2d');let g;if(tp==='linear'){g=x.createLinearGradient(0,0,c.width*Math.cos(dg*Math.PI/180),c.height*Math.sin(dg*Math.PI/180))}else{g=x.createRadialGradient(c.width/2,c.height/2,0,c.width/2,c.height/2,Math.max(c.width,c.height)/2)}g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;x.fillRect(0,0,c.width,c.height);$('#grdCd').textContent=tp==='linear'?'background: linear-gradient('+dg+'deg, '+c1+', '+c2+');':'background: radial-gradient(circle, '+c1+', '+c2+');'}
+</script>
+<script>
+// ===== 文件工具 =====
+toolFuncs.fileSize=function(){
+  openModal('文件信息',`<div style="text-align:center;margin-bottom:16px"><input type="file" id="fsF" style="display:none"><label for="fsF" class="btn btn-primary" style="cursor:pointer">选择文件</label></div><div class="stat-grid" id="fsS"></div>`);
+  $('#fsF').addEventListener('change',function(){const f=this.files[0];if(!f)return;let s=f.size,u='B';if(s>=1024){s/=1024;u='KB'}if(s>=1024){s/=1024;u='MB'}if(s>=1024){s/=1024;u='GB'}const ext=f.name.split('.').pop()||'未知';$('#fsS').innerHTML='<div class="stat-item"><div class="stat-value" style="font-size:.9rem">'+f.name+'</div><div class="stat-label">文件名</div></div><div class="stat-item"><div class="stat-value">'+s.toFixed(2)+'</div><div class="stat-label">'+u+'</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+ext.toUpperCase()+'</div><div class="stat-label">类型</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+(f.lastModified?new Date(f.lastModified).toLocaleDateString():'-')+'</div><div class="stat-label">修改时间</div></div>'});
+};
+
+['audioInfo','videoInfo','pdfTool'].forEach(function(id){
+  toolFuncs[id]=function(){
+    var names={audioInfo:'音频信息',videoInfo:'视频信息',pdfTool:'PDF工具'};
+    var accepts={audioInfo:'audio/*',videoInfo:'video/*',pdfTool:'.pdf'};
+    openModal(names[id],'<div style="text-align:center;margin-bottom:16px"><input type="file" accept="'+accepts[id]+'" id="'+id+'F" style="display:none"><label for="'+id+'F" class="btn btn-primary" style="cursor:pointer">选择文件</label></div><div id="'+id+'I" class="stat-grid"></div>');
+    $('#'+id+'F').addEventListener('change',function(){var f=this.files[0];if(!f)return;$('#'+id+'I').innerHTML='<div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+f.name+'</div><div class="stat-label">文件名</div></div><div class="stat-item"><div class="stat-value">'+(f.size/1024/1024).toFixed(2)+' MB</div><div class="stat-label">大小</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+(f.type||'未知')+'</div><div class="stat-label">MIME</div></div>';if(id==='audioInfo'||id==='videoInfo'){var url=URL.createObjectURL(f),el=document.createElement(id==='audioInfo'?'audio':'video');el.src=url;el.controls=true;el.style.cssText='width:100%;margin-top:16px;border-radius:8px';$('#'+id+'I').parentElement.appendChild(el)}});
+  };
+});
+
+toolFuncs.heicConvert=function(){openModal('HEIC转JPG','<p style="color:var(--text-light);margin-bottom:16px;font-size:.9rem">浏览器原生不支持HEIC，建议使用：</p><div class="result-box">1. iPhone: 设置→相机→格式→"兼容性最好"<br>2. 使用在线转换网站<br>3. 用系统图片应用打开后另存为JPG</div><div style="text-align:center;margin-top:16px"><a href="https://www.aconvert.com/cn/image/heic-to-jpg/" target="_blank" class="btn btn-primary">前往在线转换</a></div>')};
+
+toolFuncs.docTool=function(){openModal('Word转PDF','<p style="color:var(--text-light);margin-bottom:16px;font-size:.9rem">浏览器无法直接转换Word为PDF，推荐：</p><div class="result-box">1. WPS/Office "另存为PDF"<br>2. Google Docs在线转换<br>3. 在线转换工具</div><div style="text-align:center;margin-top:16px"><a href="https://www.ilovepdf.com/word_to_pdf" target="_blank" class="btn btn-primary">前往在线转换</a></div>')};
+
+toolFuncs.excelCsv=function(){
+  openModal('CSV预览','<div style="text-align:center;margin-bottom:16px"><input type="file" accept=".csv,.tsv,.txt" id="csvF" style="display:none"><label for="csvF" class="btn btn-primary" style="cursor:pointer">选择CSV</label></div><div id="csvP" style="overflow-x:auto;margin-bottom:16px"></div>');
+  $('#csvF').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var lines=e.target.result.split('\n').slice(0,50);$('#csvP').innerHTML='<table style="width:100%;border-collapse:collapse">'+lines.map(l=>'<tr>'+l.split(',').map(c=>'<td style="padding:6px 12px;border:1px solid var(--border);font-size:.85rem">'+c.trim()+'</td>').join('')+'</tr>').join('')+'</table>'};r.readAsText(f)});
+};
+
+toolFuncs.txtEncode=function(){
+  openModal('文本编码','<div style="text-align:center;margin-bottom:16px"><input type="file" id="encF" style="display:none"><label for="encF" class="btn btn-primary" style="cursor:pointer">选择文本文件</label></div><div id="encI" class="result-box"></div>');
+  $('#encF').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var b=new Uint8Array(e.target.result.slice(0,4)),enc='UTF-8';if(b[0]===0xFF&&b[1]===0xFE)enc='UTF-16 LE';else if(b[0]===0xFE&&b[1]===0xFF)enc='UTF-16 BE';else if(b[0]===0xEF&&b[1]===0xBB&&b[2]===0xBF)enc='UTF-8 BOM';$('#encI').textContent='文件: '+f.name+'\n大小: '+f.size+' 字节\n编码: '+enc+'\n前4字节(hex): '+Array.from(b).map(x=>x.toString(16).padStart(2,'0')).join(' ')};r.readAsArrayBuffer(f)});
+};
+
+toolFuncs.csvJson=function(){
+  openModal('CSV转JSON',`<textarea id="csvJI" placeholder="name,age,city\n张三,25,北京">name,age,city
+张三,25,北京
+李四,30,上海</textarea><div class="btn-group"><button class="btn btn-primary" onclick="doCJ()">转JSON</button><button class="btn btn-secondary" onclick="copyText($('#csvJO').textContent)">复制</button></div><div class="result-box" id="csvJO"></div>`);
+};
+function doCJ(){var lines=$('#csvJI').value.trim().split('\n');if(lines.length<2){toast('至少需要标题和一行数据');return}var h=lines[0].split(',').map(x=>x.trim()),data=lines.slice(1).map(l=>{var v=l.split(','),o={};h.forEach((k,i)=>o[k]=v[i]?v[i].trim():'');return o});$('#csvJO').textContent=JSON.stringify(data,null,2)}
+
+toolFuncs.svgPng=function(){
+  openModal('SVG转PNG','<div style="text-align:center;margin-bottom:16px"><input type="file" accept=".svg,image/svg+xml" id="svgF" style="display:none"><label for="svgF" class="btn btn-primary" style="cursor:pointer">选择SVG</label></div><div class="btn-group" style="justify-content:center"><label style="font-weight:400">尺寸：<input type="number" id="svgS" value="1024" style="width:100px;padding:8px"></label></div>');
+  $('#svgF').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var img=new Image();img.onload=function(){var sz=parseInt($('#svgS').value)||1024,c=document.createElement('canvas');c.width=sz;c.height=sz;c.getContext('2d').drawImage(img,0,0,sz,sz);var a=document.createElement('a');a.download='converted.png';a.href=c.toDataURL('image/png');a.click();toast('转换下载完成')};img.src=e.target.result};r.readAsDataURL(f)});
+};
+</script>
+<script>
+// ===== 实用工具 =====
+toolFuncs.calculator=function(){
+  openModal('计算器',`<div id="calcD" style="background:#1e293b;color:#fff;padding:20px;border-radius:12px;text-align:right;font-size:2rem;font-weight:700;margin-bottom:4px;min-height:60px;word-break:break-all;overflow:hidden">0</div><div id="calcE" style="text-align:right;font-size:.85rem;color:var(--text-light);margin-bottom:12px;min-height:20px"></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:0 auto"><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('C')">C</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('±')">±</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('%')">%</button><button class="btn btn-primary" style="padding:16px;font-size:1.1rem;background:var(--orange)" onclick="cBtn('/')">÷</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('7')">7</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('8')">8</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('9')">9</button><button class="btn btn-primary" style="padding:16px;font-size:1.1rem;background:var(--orange)" onclick="cBtn('*')">×</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('4')">4</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('5')">5</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('6')">6</button><button class="btn btn-primary" style="padding:16px;font-size:1.1rem;background:var(--orange)" onclick="cBtn('-')">−</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('1')">1</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('2')">2</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('3')">3</button><button class="btn btn-primary" style="padding:16px;font-size:1.1rem;background:var(--orange)" onclick="cBtn('+')">+</button><button class="btn btn-secondary" style="padding:16px;grid-column:span 2;font-size:1.1rem" onclick="cBtn('0')">0</button><button class="btn btn-secondary" style="padding:16px;font-size:1.1rem" onclick="cBtn('.')">.</button><button class="btn btn-primary" style="padding:16px;font-size:1.1rem;background:var(--green)" onclick="cBtn('=')">=</button></div>`);
+  window._cv='0';window._ce='';
+};
+function cBtn(v){var d=$('#calcD'),e=$('#calcE');if(v==='C'){window._cv='0';window._ce='';d.textContent='0';e.textContent='';return}if(v==='='){try{var ex=(window._ce+window._cv).replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');var r=Function('"use strict";return('+ex+')')();e.textContent=window._ce+window._cv+'=';window._cv=String(Math.round(r*1e10)/1e10);d.textContent=window._cv;window._ce=''}catch(x){d.textContent='Error'}return}if('+-*/%'.includes(v)){window._ce+=window._cv+v;window._cv='';e.textContent=window._ce;return}if(v==='±'){window._cv=String(-parseFloat(window._cv||0));d.textContent=window._cv;return}if(v==='.'){if(window._cv.includes('.'))return;window._cv+='.'}else{window._cv=window._cv==='0'?v:window._cv+v}d.textContent=window._cv}
+
+toolFuncs.stopwatch=function(){
+  openModal('秒表',`<div id="swD" style="font-size:3rem;font-weight:700;text-align:center;color:var(--primary);padding:20px;font-variant-numeric:tabular-nums">00:00.00</div><div style="text-align:center;margin-bottom:16px"><button class="btn btn-primary" id="swB" onclick="swTog()">开始</button><button class="btn btn-secondary" onclick="swLap()">计次</button><button class="btn btn-secondary" onclick="swRst()">重置</button></div><div id="swL" style="max-height:200px;overflow-y:auto"></div>`);
+  window._swR=false;window._swS=0;window._swE=0;window._swI=null;window._swLaps=[];
+};
+function swTog(){if(window._swR){clearInterval(window._swI);window._swE+=Date.now()-window._swS;window._swR=false;$('#swB').textContent='继续'}else{window._swS=Date.now();window._swR=true;$('#swB').textContent='暂停';window._swI=setInterval(function(){var t=window._swE+Date.now()-window._swS,m=Math.floor(t/60000),s=Math.floor((t%60000)/1000),ms=Math.floor((t%1000)/10);$('#swD').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(ms).padStart(2,'0')},10)}}
+function swLap(){if(!window._swR&&window._swE===0)return;var t=window._swR?window._swE+Date.now()-window._swS:window._swE;window._swLaps.push(t);$('#swL').innerHTML=window._swLaps.map(function(l,i){var m=Math.floor(l/60000),s=Math.floor((l%60000)/1000),ms=Math.floor((l%1000)/10);return '<div style="padding:6px 12px;background:#f8fafc;border-radius:6px;margin-bottom:4px;font-size:.88rem">计次 '+(i+1)+': '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(ms).padStart(2,'0')+'</div>'}).reverse().join('')}
+function swRst(){clearInterval(window._swI);window._swR=false;window._swE=0;window._swLaps=[];$('#swD').textContent='00:00.00';$('#swB').textContent='开始';$('#swL').innerHTML=''}
+
+toolFuncs.countdown=function(){
+  openModal('倒计时',`<div class="tool-row" style="justify-content:center"><input type="number" id="cdM" value="5" min="0" style="width:80px;text-align:center" placeholder="分"><span style="font-size:1.2rem">:</span><input type="number" id="cdS" value="0" min="0" max="59" style="width:80px;text-align:center" placeholder="秒"></div><div id="cdD" style="font-size:3rem;font-weight:700;text-align:center;color:var(--red);padding:20px;font-variant-numeric:tabular-nums">05:00</div><div style="text-align:center"><button class="btn btn-primary" id="cdB" onclick="cdTog()">开始</button><button class="btn btn-secondary" onclick="cdRst()">重置</button></div>`);
+  window._cdR=false;window._cdI=null;window._cdRem=300;
+};
+function cdTog(){if(window._cdR){clearInterval(window._cdI);window._cdR=false;$('#cdB').textContent='继续'}else{if(window._cdRem<=0)return;window._cdR=true;$('#cdB').textContent='暂停';window._cdI=setInterval(function(){window._cdRem--;if(window._cdRem<=0){clearInterval(window._cdI);window._cdR=false;$('#cdB').textContent='开始';toast('倒计时结束！')}var m=Math.floor(window._cdRem/60),s=window._cdRem%60;$('#cdD').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#cdD').style.color=window._cdRem<=10?'var(--red)':'var(--primary)'},1000)}}
+function cdRst(){clearInterval(window._cdI);window._cdR=false;var m=parseInt($('#cdM').value)||0,s=parseInt($('#cdS').value)||0;window._cdRem=m*60+s;$('#cdD').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');$('#cdB').textContent='开始'}
+
+toolFuncs.unitConvert=function(){
+  openModal('单位转换',`<div class="tool-row"><label>类型</label><select id="ucT" onchange="ucUpd()"><option value="length">长度</option><option value="weight">重量</option><option value="temperature">温度</option><option value="area">面积</option><option value="volume">体积</option><option value="speed">速度</option><option value="data">数据</option></select></div><div class="tool-row"><input type="number" id="ucV" value="1" oninput="ucCalc()"><select id="ucF" onchange="ucCalc()"></select><span style="align-self:center">→</span><select id="ucTo" onchange="ucCalc()"></select></div><div class="result-box" id="ucO">1</div>`);
+  var units={length:[['m','米'],['km','千米'],['cm','厘米'],['mm','毫米'],['mi','英里'],['ft','英尺'],['in','英寸']],weight:[['kg','千克'],['g','克'],['mg','毫克'],['lb','磅'],['oz','盎司']],temperature:[['C','摄氏度'],['F','华氏度'],['K','开尔文']],area:[['m2','m²'],['km2','km²'],['acre','英亩'],['ha','公顷'],['ft2','ft²']],volume:[['L','升'],['mL','mL'],['gal','加仑'],['m3','m³']],speed:[['ms','m/s'],['kmh','km/h'],['mph','mph'],['kn','节']],data:[['B','B'],['KB','KB'],['MB','MB'],['GB','GB'],['TB','TB']]};
+  var bases={m:1,km:1000,cm:0.01,mm:0.001,mi:1609.344,ft:0.3048,in:0.0254,kg:1,g:0.001,mg:0.000001,lb:0.453592,oz:0.0283495,m2:1,km2:1e6,acre:4046.86,ha:10000,ft2:0.092903,L:1,mL:0.001,gal:3.78541,m3:1000,ms:1,kmh:0.277778,mph:0.44704,kn:0.514444,B:1,KB:1024,MB:1048576,GB:1073741824,TB:1099511627776};
+  window.ucUpd=function(){var t=$('#ucT').value,o=units[t];$('#ucF').innerHTML=$('#ucTo').innerHTML=o.map(function(x){return '<option value="'+x[0]+'">'+x[1]+' ('+x[0]+')</option>'}).join('');if(o.length>1)$('#ucTo').selectedIndex=1;ucCalc()};
+  window.ucCalc=function(){var t=$('#ucT').value,v=parseFloat($('#ucV').value)||0,f=$('#ucF').value,to=$('#ucTo').value,r;if(t==='temperature'){var c;if(f==='C')c=v;else if(f==='F')c=(v-32)*5/9;else c=v-273.15;if(to==='C')r=c;else if(to==='F')r=c*9/5+32;else r=c+273.15}else{r=v*(bases[f]||1)/(bases[to]||1)}$('#ucO').textContent=r};ucUpd();
+};
+
+toolFuncs.exchangeRate=function(){
+  openModal('汇率转换',`<p style="color:var(--text-light);margin-bottom:16px;font-size:.85rem">参考汇率（静态数据）</p><div class="tool-row"><input type="number" id="erV" value="100" oninput="erC()"><select id="erF" onchange="erC()"><option value="CNY">人民币</option><option value="USD">美元</option><option value="EUR">欧元</option><option value="JPY">日元</option><option value="GBP">英镑</option><option value="KRW">韩元</option></select><span style="align-self:center">→</span><select id="erT" onchange="erC()"><option value="USD">美元</option><option value="CNY">人民币</option><option value="EUR">欧元</option><option value="JPY">日元</option><option value="GBP">英镑</option><option value="KRW">韩元</option></select></div><div class="result-box" id="erO"></div>`);
+  var rates={CNY:1,USD:7.18,EUR:7.85,JPY:0.047,GBP:9.12,KRW:0.0052};
+  function erC(){var v=parseFloat($('#erV').value)||0,f=$('#erF').value,t=$('#erT').value;$('#erO').textContent=v+' '+f+' = '+(v*rates[f]/rates[t]).toFixed(2)+' '+t}erC();
+};
+
+toolFuncs.colorConvert=function(){
+  openModal('颜色转换',`<div class="tool-row" style="justify-content:center"><input type="color" id="ccC" value="#6366f1" style="width:60px;height:40px;border:none;cursor:pointer" oninput="ccU()"><input type="text" id="ccH" value="#6366f1" style="width:120px" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value)){$('#ccC').value=this.value;ccU()}"></div><div class="stat-grid"><div class="stat-item"><div class="stat-label">HEX</div><div class="stat-value" style="font-size:.9rem" id="ccHO">#6366f1</div></div><div class="stat-item"><div class="stat-label">RGB</div><div class="stat-value" style="font-size:.9rem" id="ccRO">99, 102, 241</div></div><div class="stat-item"><div class="stat-label">HSL</div><div class="stat-value" style="font-size:.9rem" id="ccSO">239°, 84%, 67%</div></div></div><div class="btn-group" style="justify-content:center"><button class="btn btn-secondary" onclick="copyText($('#ccHO').textContent)">复制HEX</button><button class="btn btn-secondary" onclick="copyText('rgb('+$('#ccRO').textContent+')')">复制RGB</button></div>`);
+  function ccU(){var h=$('#ccC').value;$('#ccH').value=h;var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);$('#ccHO').textContent=h;$('#ccRO').textContent=r+', '+g+', '+b;var mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,d=mx-mn,hh=0,ss=0,ll=(mx+mn)/2;if(d){ss=ll>0.5?d/(2-mx-mn):d/(mx+mn);if(mx===r/255)hh=((g/255-b/255)/d+(g<b?6:0))/6;else if(mx===g/255)hh=((b/255-r/255)/d+2)/6;else hh=((r/255-g/255)/d+4)/6}$('#ccSO').textContent=Math.round(hh*360)+'°, '+Math.round(ss*100)+'%, '+Math.round(ll*100)+'%'}ccU();
+};
+
+toolFuncs.barcode=function(){
+  openModal('条形码生成',`<input type="text" id="bcV" placeholder="输入13位数字" value="6901234567890" maxlength="13"><div class="btn-group" style="margin-top:12px;justify-content:center"><button class="btn btn-primary" onclick="genBC()">生成</button></div><div style="text-align:center;margin-top:16px"><canvas id="bcCv" width="300" height="100"></canvas></div>`);
+  genBC();
+};
+function genBC(){var v=$('#bcV').value,c=$('#bcCv'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.font='12px monospace';x.textAlign='center';x.fillText(v,c.width/2,92);var codes='0001101001100100100110110101111011001101100110101011001100110011011010011011001011001101100110110101011001011101001100100110010101100110011001011101011001100100100110011011010111001101100110101010011011001010011010011010010110010100110010011001011001010110010011001001100110101';var px=20;x.fillStyle='#000';for(var i=0;i<v.length;i++){var d=parseInt(v[i]);for(var j=0;j<7;j++){if(codes[d*7+j]==='1')x.fillRect(px,10,1,60);px+=1.5}if(i<v.length-1){x.fillRect(px,10,1,60);px+=1.5;x.fillRect(px,10,1,60)}px+=2}}
+
+toolFuncs.qrcode=function(){
+  openModal('二维码生成',`<textarea id="qrT" rows="2" placeholder="输入文本或URL...">https://example.com</textarea><div class="btn-group"><button class="btn btn-primary" onclick="genQR()">生成二维码</button></div><div style="text-align:center;margin-top:16px"><canvas id="qrCv" width="250" height="250" style="border-radius:8px;border:1px solid var(--border)"></canvas></div>`);
+  genQR();
+};
+function genQR(){var text=$('#qrT').value;if(!text){toast('请输入内容');return}var c=$('#qrCv'),x=c.getContext('2d'),sz=250,cells=25,cs=sz/cells;x.fillStyle='#fff';x.fillRect(0,0,sz,sz);var seed=text.split('').reduce(function(a,c){return a+c.charCodeAt(0)},0);var rng=function(s){return function(){s=(s*16807+0)%2147483647;return s/2147483647}}(seed||1);x.fillStyle='#000';function finder(ox,oy){x.fillRect(ox,oy,7*cs,7*cs);x.fillStyle='#fff';x.fillRect(ox+cs,oy+cs,5*cs,5*cs);x.fillStyle='#000';x.fillRect(ox+2*cs,oy+2*cs,3*cs,3*cs)}finder(0,0);x.fillStyle='#000';finder((cells-7)*cs,0);x.fillStyle='#000';finder(0,(cells-7)*cs);x.fillStyle='#000';for(var y=0;y<cells;y++)for(var xi=0;xi<cells;xi++){if((xi<8&&y<8)||(xi>=cells-8&&y<8)||(xi<8&&y>=cells-8))continue;if(rng()>0.55)x.fillRect(xi*cs,y*cs,cs,cs)}}
+
+toolFuncs.ipInfo=function(){
+  openModal('IP查询',`<div class="stat-grid" id="ipS"><div class="stat-item"><div class="stat-value" style="font-size:.9rem">查询中...</div><div class="stat-label">IP地址</div></div></div>`);
+  fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){$('#ipS').innerHTML='<div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+d.ip+'</div><div class="stat-label">IP地址</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+(d.ip.match(':')?'IPv6':'IPv4')+'</div><div class="stat-label">协议</div></div>'}).catch(function(){$('#ipS').innerHTML='<div class="stat-item"><div class="stat-value" style="font-size:.85rem">获取失败</div><div class="stat-label">可能被网络限制</div></div>'});
+};
+
+toolFuncs.markdown=function(){
+  openModal('Markdown编辑器',`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:400px"><textarea id="mdI" style="min-height:100%;resize:none" oninput="rMd()" placeholder="输入Markdown..."># 万能工具箱\n\n这是一个**免费**的在线工具集。\n\n## 功能\n- 60+ 工具\n- 完全免费\n\n> 打开即用\n\n\`\`\`code\`\`\`\n\n[链接](https://example.com)</textarea><div class="markdown-preview" id="mdO"></div></div>`);
+  rMd();
+};
+function rMd(){var md=$('#mdI').value;md=md.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');md=md.replace(/^### (.+)$/gm,'<h3>$1</h3>');md=md.replace(/^## (.+)$/gm,'<h2>$1</h2>');md=md.replace(/^# (.+)$/gm,'<h1>$1</h1>');md=md.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');md=md.replace(/\*(.+?)\*/g,'<em>$1</em>');md=md.replace(/`([^`]+)`/g,'<code>$1</code>');md=md.replace(/^```([\s\S]*?)```$/gm,'<pre><code>$1</code></pre>');md=md.replace(/^> (.+)$/gm,'<blockquote>$1</blockquote>');md=md.replace(/^- (.+)$/gm,'<li>$1</li>');md=md.replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2">$1</a>');md=md.replace(/\n/g,'<br>');$('#mdO').innerHTML=md}
+
+toolFuncs.bmi=function(){
+  openModal('BMI计算',`<div class="tool-row"><label>身高(cm)</label><input type="number" id="bmiH" value="170" oninput="cBMI()"></div><div class="tool-row"><label>体重(kg)</label><input type="number" id="bmiW" value="65" oninput="cBMI()"></div><div class="stat-grid"><div class="stat-item"><div class="stat-value" id="bmiV">-</div><div class="stat-label">BMI</div></div><div class="stat-item"><div class="stat-value" id="bmiS" style="font-size:1rem">-</div><div class="stat-label">状态</div></div></div>`);
+  cBMI();
+};
+function cBMI(){var h=parseFloat($('#bmiH').value)/100,w=parseFloat($('#bmiW').value);if(!h||!w){$('#bmiV').textContent='-';return}var b=w/(h*h);$('#bmiV').textContent=b.toFixed(1);var s='正常',c='var(--green)';if(b<18.5){s='偏瘦';c='var(--blue)'}else if(b<24){s='正常';c='var(--green)'}else if(b<28){s='偏胖';c='var(--orange)'}else{s='肥胖';c='var(--red)'}$('#bmiS').textContent=s;$('#bmiS').style.color=c}
+
+toolFuncs.randomNum=function(){
+  openModal('随机数生成',`<div class="tool-row"><label>最小值</label><input type="number" id="rnMi" value="1"></div><div class="tool-row"><label>最大值</label><input type="number" id="rnMa" value="100"></div><div class="tool-row"><label>数量</label><input type="number" id="rnN" value="1" min="1" max="100"></div><div class="btn-group"><label style="font-weight:400;display:flex;align-items:center;gap:4px"><input type="checkbox" id="rnU"> 不重复</label><button class="btn btn-primary" onclick="gRN()">生成</button><button class="btn btn-secondary" onclick="copyText($('#rnO').textContent)">复制</button></div><div class="result-box" id="rnO"></div>`);
+};
+function gRN(){var mi=parseInt($('#rnMi').value),ma=parseInt($('#rnMa').value),n=Math.min(parseInt($('#rnN').value)||1,100),u=$('#rnU').checked,r=[];if(u){var set=new Set();while(set.size<n&&set.size<=ma-mi+1)set.add(Math.floor(Math.random()*(ma-mi+1))+mi);r=Array.from(set)}else{for(var i=0;i<n;i++)r.push(Math.floor(Math.random()*(ma-mi+1))+mi)}$('#rnO').textContent=r.join(', ')}
+
+toolFuncs.areaCalc=function(){
+  openModal('面积计算',`<label>图形</label><select id="arS" onchange="arUpd()"><option value="rect">矩形</option><option value="circle">圆形</option><option value="tri">三角形</option><option value="trap">梯形</option></select><div id="arI"></div><div class="result-box" id="arO"></div>`);
+  window.arUpd=function(){var s=$('#arS').value,h='';if(s==='rect')h='<div class="tool-row"><input type="number" id="aW" placeholder="宽" oninput="arC()"><input type="number" id="aH" placeholder="高" oninput="arC()"></div>';else if(s==='circle')h='<div class="tool-row"><input type="number" id="aR" placeholder="半径" oninput="arC()"></div>';else if(s==='tri')h='<div class="tool-row"><input type="number" id="aB" placeholder="底" oninput="arC()"><input type="number" id="aTH" placeholder="高" oninput="arC()"></div>';else h='<div class="tool-row"><input type="number" id="aT1" placeholder="上底" oninput="arC()"><input type="number" id="aT2" placeholder="下底" oninput="arC()"><input type="number" id="aTH2" placeholder="高" oninput="arC()"></div>';$('#arI').innerHTML=h};
+  window.arC=function(){var s=$('#arS').value,a=0;if(s==='rect')a=(parseFloat($('#aW').value)||0)*(parseFloat($('#aH').value)||0);else if(s==='circle'){var r=parseFloat($('#aR').value)||0;a=Math.PI*r*r}else if(s==='tri')a=0.5*(parseFloat($('#aB').value)||0)*(parseFloat($('#aTH').value)||0);else a=0.5*((parseFloat($('#aT1').value)||0)+(parseFloat($('#aT2').value)||0))*(parseFloat($('#aTH2').value)||0);$('#arO').textContent='面积: '+a.toFixed(2)};arUpd();
+};
+
+toolFuncs.dateDiff=function(){
+  var td=new Date().toISOString().split('T')[0];
+  openModal('日期差计算',`<div class="tool-row"><label>开始日期</label><input type="date" id="dd1" value="${td}" onchange="ddC()"></div><div class="tool-row"><label>结束日期</label><input type="date" id="dd2" value="${td}" onchange="ddC()"></div><div class="result-box" id="ddO"></div>`);
+};
+function ddC(){var d1=new Date($('#dd1').value),d2=new Date($('#dd2').value);if(isNaN(d1)||isNaN(d2))return;var days=Math.floor(Math.abs(d2-d1)/86400000);$('#ddO').textContent='相差 '+days+' 天 (约 '+Math.floor(days/7)+' 周 '+days%7+' 天 / '+Math.floor(days/365)+' 年 '+days%365+' 天)'}
+
+toolFuncs.percent=function(){
+  openModal('百分比计算',`<div class="tool-row"><label>X 是 Y 的百分之几？</label><input type="number" id="pcX" value="25" oninput="pcC1()"><input type="number" id="pcY" value="200" oninput="pcC1()"></div><div class="result-box" id="pcO1"></div><div class="divider"></div><div class="tool-row"><label>X 的 Y% 是多少？</label><input type="number" id="pcA" value="200" oninput="pcC2()"><input type="number" id="pcB" value="15" oninput="pcC2()"></div><div class="result-box" id="pcO2"></div>`);
+  pcC1();pcC2();
+};
+function pcC1(){var x=parseFloat($('#pcX').value)||0,y=parseFloat($('#pcY').value)||0;$('#pcO1').textContent=y?(x/y*100).toFixed(2)+'%':'0%'}
+function pcC2(){var a=parseFloat($('#pcA').value)||0,b=parseFloat($('#pcB').value)||0;$('#pcO2').textContent=(a*b/100).toFixed(2)}
+
+toolFuncs.numberBase=function(){
+  openModal('进制转换',`<div class="tool-row"><label>十进制</label><input type="number" id="nbD" value="255" oninput="nbC()"></div><div class="stat-grid"><div class="stat-item"><div class="stat-label">二进制</div><div class="stat-value" style="font-size:.9rem" id="nbB">11111111</div></div><div class="stat-item"><div class="stat-label">八进制</div><div class="stat-value" style="font-size:.9rem" id="nbO">377</div></div><div class="stat-item"><div class="stat-label">十六进制</div><div class="stat-value" style="font-size:.9rem" id="nbH">FF</div></div></div><div class="btn-group" style="justify-content:center"><button class="btn btn-secondary" onclick="copyText($('#nbB').textContent)">复制BIN</button><button class="btn btn-secondary" onclick="copyText($('#nbO').textContent)">复制OCT</button><button class="btn btn-secondary" onclick="copyText($('#nbH').textContent)">复制HEX</button></div>`);
+  nbC();
+};
+function nbC(){var n=parseInt($('#nbD').value)||0;$('#nbB').textContent=n.toString(2);$('#nbO').textContent=n.toString(8);$('#nbH').textContent=n.toString(16).toUpperCase()}
+</script>
+<script>
+// ===== 生活工具 =====
+toolFuncs.accounting=function(){
+  var items=JSON.parse(localStorage.getItem('acct_items')||'[]');
+  var sum=items.reduce(function(a,b){return a+parseFloat(b.amount||0)},0);
+  openModal('记账本','<div style="text-align:center;margin-bottom:16px;font-size:1.3rem;font-weight:700;color:var(--primary)">余额: ¥'+sum.toFixed(2)+'</div><div class="tool-row"><input type="text" id="accD" placeholder="描述(如:午餐)" style="flex:2"><input type="number" id="accA" placeholder="金额" style="flex:1"><select id="accT" style="width:80px;flex:none"><option value="out">支出</option><option value="in">收入</option></select><button class="btn btn-primary" onclick="addAcct()">记</button></div><div class="btn-group"><button class="btn btn-danger" onclick="if(confirm(\'清空所有记录?\')){localStorage.removeItem(\'acct_items\');closeModal();openTool(\'life\',\'accounting\')}">清空</button></div><div id="accList" style="max-height:300px;overflow-y:auto"></div>');
+  renderAcct();
+};
+function addAcct(){var d=$('#accD').value,a=parseFloat($('#accA').value),t=$('#accT').value;if(!d||isNaN(a)){toast('请填写完整');return}var items=JSON.parse(localStorage.getItem('acct_items')||'[]');items.unshift({desc:d,amount:t==='out'?-a:a,date:new Date().toLocaleDateString('zh-CN')});localStorage.setItem('acct_items',JSON.stringify(items));$('#accD').value='';$('#accA').value='';closeModal();openTool('life','accounting')}
+function renderAcct(){var items=JSON.parse(localStorage.getItem('acct_items')||'[]'),h='';items.slice(0,50).forEach(function(i){var c=i.amount>=0?'var(--green)':'var(--red)';h+='<div class="accounting-item"><span style="flex:1">'+i.desc+'</span><span style="font-weight:600;color:'+c+'">'+(i.amount>=0?'+':'')+i.amount.toFixed(2)+'</span><span style="color:var(--text-light);font-size:.78rem">'+i.date+'</span></div>'});$('#accList').innerHTML=h||'<div style="text-align:center;color:var(--text-light);padding:20px">暂无记录</div>'}
+
+toolFuncs.todo=function(){
+  var items=JSON.parse(localStorage.getItem('todo_items')||'[]');
+  openModal('待办事项','<div class="tool-row"><input type="text" id="todoI" placeholder="添加待办事项..."><button class="btn btn-primary" onclick="addTodo()">添加</button></div><div id="todoList" style="max-height:400px;overflow-y:auto"></div>');
+  renderTodo();
+};
+function addTodo(){var t=$('#todoI').value.trim();if(!t)return;var items=JSON.parse(localStorage.getItem('todo_items')||'[]');items.push({text:t,done:false});localStorage.setItem('todo_items',JSON.stringify(items));$('#todoI').value='';renderTodo()}
+function renderTodo(){var items=JSON.parse(localStorage.getItem('todo_items')||'[]'),h='';items.forEach(function(i,idx){h+='<div class="todo-item '+(i.done?'done':'')+'"><input type="checkbox" '+(i.done?'checked':'')+' onchange="togTodo('+idx+')"><span style="flex:1">'+i.text+'</span><button class="btn btn-secondary" style="padding:4px 8px;font-size:.75rem" onclick="delTodo('+idx+')">删除</button></div>'});$('#todoList').innerHTML=h||'<div style="text-align:center;color:var(--text-light);padding:20px">暂无待办</div>'}
+function togTodo(idx){var items=JSON.parse(localStorage.getItem('todo_items')||'[]');items[idx].done=!items[idx].done;localStorage.setItem('todo_items',JSON.stringify(items));renderTodo()}
+function delTodo(idx){var items=JSON.parse(localStorage.getItem('todo_items')||'[]');items.splice(idx,1);localStorage.setItem('todo_items',JSON.stringify(items));renderTodo()}
+
+toolFuncs.notepad=function(){
+  var text=localStorage.getItem('notepad_text')||'';
+  openModal('便签本','<textarea class="notepad-textarea" id="npT" oninput="localStorage.setItem(\'notepad_text\',this.value)" placeholder="在这里写点什么...">'+text.replace(/</g,'&lt;')+'</textarea><div class="btn-group"><button class="btn btn-secondary" onclick="toast(\'已自动保存\')">已自动保存</button><button class="btn btn-danger" onclick="localStorage.removeItem(\'notepad_text\');$(\'#npT\').value=\'\';toast(\'已清空\')">清空</button></div>');
+};
+
+toolFuncs.music=function(){
+  openModal('白噪音',`<p style="text-align:center;color:var(--text-light);margin-bottom:20px">点击播放白噪音，放松身心</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:400px;margin:0 auto">
+  <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:var(--radius-sm);cursor:pointer" onclick="playNoise('brown')"><div style="font-size:2rem">🌧️</div><div style="font-size:.85rem;margin-top:8px">棕色噪音</div></div>
+  <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:var(--radius-sm);cursor:pointer" onclick="playNoise('white')"><div style="font-size:2rem">📻</div><div style="font-size:.85rem;margin-top:8px">白噪音</div></div>
+  <div style="text-align:center;padding:20px;background:#f8fafc;border-radius:var(--radius-sm);cursor:pointer" onclick="playNoise('pink')"><div style="font-size:2rem">🌬️</div><div style="font-size:.85rem;margin-top:8px">粉色噪音</div></div>
+  </div><div style="text-align:center;margin-top:20px"><button class="btn btn-danger" onclick="if(window._noiseNode){window._noiseNode.stop();window._noiseNode=null;toast('已停止')}">停止播放</button></div>`);
+  window._noiseNode=null;
+};
+function playNoise(type){if(window._noiseNode){window._noiseNode.stop()}var ctx=new(window.AudioContext||window.webkitAudioContext)(),bufSize=2*ctx.sampleRate,buf=ctx.createBuffer(1,bufSize,ctx.sampleRate),data=buf.getChannelData(0);if(type==='white'){for(var i=0;i<bufSize;i++)data[i]=Math.random()*2-1}else if(type==='brown'){var last=0;for(var i=0;i<bufSize;i++){var w=Math.random()*2-1;data[i]=(last+0.02*w)/1.02;last=data[i];data[i]*=3.5}}else{var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(var i=0;i<bufSize;i++){var w=Math.random()*2-1;b0=0.99886*b0+w*0.0555179;b1=0.99332*b1+w*0.0750759;b2=0.969*b2+w*0.153852;b3=0.8665*b3+w*0.3104856;b4=0.55*b4+w*0.5329522;b5=-0.7616*b5-w*0.016898;data[i]=b0+b1+b2+b3+b4+b5+b6+w*0.5362;data[i]*=0.11;b6=w*0.115926}}window._noiseNode=ctx.createBufferSource();window._noiseNode.buffer=buf;window._noiseNode.loop=true;window._noiseNode.connect(ctx.destination);window._noiseNode.start();toast('正在播放'+type+'噪音')}
+
+toolFuncs.pomodoro=function(){
+  openModal('番茄钟',`<div class="pomodoro-display" id="pomD">25:00</div><div style="text-align:center"><button class="btn btn-primary" id="pomB" onclick="pomTog()">开始专注</button><button class="btn btn-secondary" onclick="pomRst()">重置</button></div><div style="margin-top:20px"><div class="btn-group" style="justify-content:center"><button class="btn btn-secondary" onclick="pomSet(25)">25分钟</button><button class="btn btn-secondary" onclick="pomSet(15)">15分钟</button><button class="btn btn-secondary" onclick="pomSet(5)">5分钟</button></div></div>`);
+  window._pomR=false;window._pomI=null;window._pomRem=1500;
+};
+function pomSet(m){window._pomRem=m*60;clearInterval(window._pomI);window._pomR=false;$('#pomB').textContent='开始专注';$('#pomD').textContent=String(m).padStart(2,'0')+':00'}
+function pomTog(){if(window._pomR){clearInterval(window._pomI);window._pomR=false;$('#pomB').textContent='继续'}else{window._pomR=true;$('#pomB').textContent='暂停';window._pomI=setInterval(function(){window._pomRem--;if(window._pomRem<=0){clearInterval(window._pomI);window._pomR=false;$('#pomB').textContent='开始专注';toast('🍅 番茄时间结束！')}var m=Math.floor(window._pomRem/60),s=window._pomRem%60;$('#pomD').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')},1000)}}
+function pomRst(){clearInterval(window._pomI);window._pomR=false;window._pomRem=1500;$('#pomB').textContent='开始专注';$('#pomD').textContent='25:00'}
+
+toolFuncs.water=function(){
+  var logs=JSON.parse(localStorage.getItem('water_logs')||'[]');
+  var today=new Date().toLocaleDateString('zh-CN');
+  var todayCount=logs.filter(function(l){return l.date===today}).length;
+  openModal('喝水提醒','<div style="text-align:center;margin-bottom:20px"><div style="font-size:2rem">💧</div><div style="font-size:1.5rem;font-weight:700;color:var(--blue)">今日已喝 '+todayCount+' 杯</div><div style="font-size:.85rem;color:var(--text-light);margin-top:4px">建议每日8杯水</div></div><div style="text-align:center;margin-bottom:20px"><button class="btn btn-primary" onclick="addWater()" style="font-size:1rem;padding:12px 32px">记录一杯水 (+250ml)</button></div><div class="btn-group" style="justify-content:center;margin-bottom:16px"><button class="btn btn-danger" onclick="localStorage.removeItem(\'water_logs\');closeModal();openTool(\'life\',\'water\')">清空记录</button></div><div id="waterL" style="max-height:200px;overflow-y:auto"></div>');
+  renderWater();
+};
+function addWater(){var logs=JSON.parse(localStorage.getItem('water_logs')||'[]');logs.push({date:new Date().toLocaleDateString('zh-CN'),time:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});localStorage.setItem('water_logs',JSON.stringify(logs));closeModal();openTool('life','water')}
+function renderWater(){var logs=JSON.parse(localStorage.getItem('water_logs')||'[]'),h='';logs.slice(0,30).forEach(function(l){h+='<div class="water-item"><span>'+l.date+' '+l.time+'</span><span>💧 250ml</span></div>'});$('#waterL').innerHTML=h||'<div style="text-align:center;color:var(--text-light);padding:20px">暂无记录</div>'}
+
+toolFuncs.bio=function(){
+  openModal('生物钟',`<label>出生日期</label><input type="date" id="bioD" value="2008-01-01" onchange="calcBio()">
+  <div class="stat-grid" id="bioS"></div>
+  <p style="color:var(--text-light);font-size:.82rem;margin-top:12px">生物节律是人类从出生之日起体力、情绪、智力呈现周期性变化的规律。体力23天、情绪28天、智力33天为一个周期。</p>`);
+  calcBio();
+};
+function calcBio(){var bd=new Date($('#bioD').value);if(isNaN(bd))return;var days=Math.floor((Date.now()-bd)/86400000);var p=days%23,e=days%28,i=days%33;var ps=Math.sin(p*2*Math.PI/23)*100,es=Math.sin(e*2*Math.PI/28)*100,is=Math.sin(i*2*Math.PI/33)*100;$('#bioS').innerHTML='<div class="stat-item"><div class="stat-value" style="color:'+(ps>0?'var(--green)':'var(--red)')+'">'+ps.toFixed(0)+'%</div><div class="stat-label">体力 (23天)</div></div><div class="stat-item"><div class="stat-value" style="color:'+(es>0?'var(--green)':'var(--red)')+'">'+es.toFixed(0)+'%</div><div class="stat-label">情绪 (28天)</div></div><div class="stat-item"><div class="stat-value" style="color:'+(is>0?'var(--green)':'var(--red)')+'">'+is.toFixed(0)+'%</div><div class="stat-label">智力 (33天)</div></div><div class="stat-item"><div class="stat-value" style="font-size:.9rem">'+days+'</div><div class="stat-label">已活天数</div></div>'}
+
+toolFuncs.loan=function(){
+  openModal('贷款计算',`<div class="tool-row"><label>贷款总额(万)</label><input type="number" id="loanA" value="100" oninput="calcLoan()"></div><div class="tool-row"><label>年利率(%)</label><input type="number" id="loanR" value="4.2" step="0.1" oninput="calcLoan()"></div><div class="tool-row"><label>贷款年限</label><input type="number" id="loanY" value="30" oninput="calcLoan()"></div><div class="stat-grid" id="loanS"></div>`);
+  calcLoan();
+};
+function calcLoan(){var p=parseFloat($('#loanA').value)*10000,r=parseFloat($('#loanR').value)/100/12,n=parseFloat($('#loanY').value)*12;if(!p||!r||!n)return;var mr=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);var tp=mr*n,ti=tp-p;$('#loanS').innerHTML='<div class="stat-item"><div class="stat-value" style="font-size:1.1rem">'+mr.toFixed(0)+'</div><div class="stat-label">月供(元)</div></div><div class="stat-item"><div class="stat-value" style="font-size:1.1rem">'+(tp/10000).toFixed(2)+'万</div><div class="stat-label">还款总额</div></div><div class="stat-item"><div class="stat-value" style="font-size:1.1rem">'+(ti/10000).toFixed(2)+'万</div><div class="stat-label">利息总额</div></div>'}
+</script>
+<script>
+// ===== 开发工具 =====
+toolFuncs.htmlEscape=function(){
+  openModal('HTML转义',`<textarea id="heI" placeholder="输入HTML...">&lt;div class="test"&gt;Hello &amp; World&lt;/div&gt;</textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="$('#heO').textContent=$('#heI').value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')">转义</button><button class="btn btn-primary" onclick="var t=$('#heI').value;$('#heO').textContent=t.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'\"')">反转义</button><button class="btn btn-secondary" onclick="copyText($('#heO').textContent)">复制</button></div>
+  <div class="result-box" id="heO"></div>`);
+};
+
+toolFuncs.cssGradient=function(){
+  openModal('CSS渐变',`<div class="tool-row"><label>色1</label><input type="color" id="cg1" value="#6366f1" oninput="updCG()"><label>色2</label><input type="color" id="cg2" value="#ec4899" oninput="updCG()"></div><div class="tool-row"><label>方向</label><input type="range" id="cgD" min="0" max="360" value="135" oninput="$('#cgDV').textContent=this.value+'°';updCG()" style="flex:2"><span id="cgDV">135°</span></div><div id="cgPv" style="height:120px;border-radius:var(--radius-sm);margin-bottom:16px;background:linear-gradient(135deg,#6366f1,#ec4899)"></div><div class="result-box" id="cgC" style="cursor:pointer" onclick="copyText(this.textContent)"></div>`);
+  updCG();
+};
+function updCG(){var c1=$('#cg1').value,c2=$('#cg2').value,d=$('#cgD').value,c='linear-gradient('+d+'deg,'+c1+','+c2+')';$('#cgPv').style.background=c;$('#cgC').textContent='background: '+c+';'}
+
+toolFuncs.boxShadow=function(){
+  openModal('阴影生成',`<div class="tool-row"><label>X偏移</label><input type="number" id="bsX" value="0" oninput="updBS()"></div><div class="tool-row"><label>Y偏移</label><input type="number" id="bsY" value="4" oninput="updBS()"></div><div class="tool-row"><label>模糊</label><input type="number" id="bsB" value="12" min="0" oninput="updBS()"></div><div class="tool-row"><label>扩展</label><input type="number" id="bsS" value="0" oninput="updBS()"></div><div class="tool-row"><label>颜色</label><input type="color" id="bsC" value="#000000" oninput="updBS()"><label>透明度</label><input type="range" id="bsA" min="0" max="100" value="20" oninput="updBS()" style="flex:2"></div><div style="display:flex;justify-content:center;padding:60px 20px;margin-bottom:16px"><div id="bsPv" style="width:120px;height:120px;background:#fff;border-radius:var(--radius-sm);transition:box-shadow .3s"></div></div><div class="result-box" id="bsC" style="cursor:pointer" onclick="copyText(this.textContent)"></div>`);
+  updBS();
+};
+function updBS(){var x=$('#bsX').value,y=$('#bsY').value,b=$('#bsB').value,s=$('#bsS').value,c=$('#bsC').value,a=parseInt($('#bsA').value)/100,rgba='rgba('+parseInt(c.slice(1,3),16)+','+parseInt(c.slice(3,5),16)+','+parseInt(c.slice(5,7),16)+','+a+')',shadow=x+'px '+y+'px '+b+'px '+s+'px '+rgba;$('#bsPv').style.boxShadow=shadow;$('#bsC').textContent='box-shadow: '+shadow+';'}
+
+toolFuncs.charCode=function(){
+  openModal('字符编码',`<div class="tool-row"><label>输入字符</label><input type="text" id="ccI" value="A" oninput="updCC()"></div><div class="stat-grid" id="ccS"></div>`);
+  updCC();
+};
+function updCC(){var c=$('#ccI').value;if(!c){$('#ccS').innerHTML='';return}var ch=c[0],code=ch.codePointAt(0);$('#ccS').innerHTML='<div class="stat-item"><div class="stat-value" style="font-size:1.2rem">'+ch+'</div><div class="stat-label">字符</div></div><div class="stat-item"><div class="stat-value" style="font-size:1rem">'+code+'</div><div class="stat-label">Unicode</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">U+'+code.toString(16).toUpperCase().padStart(4,'0')+'</div><div class="stat-label">编码</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">0x'+code.toString(16).toUpperCase().padStart(4,'0')+'</div><div class="stat-label">十六进制</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">0'+code.toString(8)+'</div><div class="stat-label">八进制</div></div><div class="stat-item"><div class="stat-value" style="font-size:.85rem">'+code.toString(2)+'</div><div class="stat-label">二进制</div></div>'}
+
+toolFuncs.cronExp=function(){
+  openModal('Cron表达式',`<div class="tool-row"><label>分</label><input type="text" id="cronM" value="*" oninput="explainCron()"></div><div class="tool-row"><label>时</label><input type="text" id="cronH" value="*" oninput="explainCron()"></div><div class="tool-row"><label>日</label><input type="text" id="cronD" value="*" oninput="explainCron()"></div><div class="tool-row"><label>月</label><input type="text" id="cronMo" value="*" oninput="explainCron()"></div><div class="tool-row"><label>周</label><input type="text" id="cronW" value="*" oninput="explainCron()"></div><div class="result-box" id="cronE"></div><div class="btn-group"><button class="btn btn-secondary" onclick="copyText($('#cronM').value+' '+$('#cronH').value+' '+$('#cronD').value+' '+$('#cronMo').value+' '+$('#cronW').value)">复制Cron</button></div>`);
+  explainCron();
+};
+function explainCron(){var parts=[[$('#cronM').value,'分'],[$('#cronH').value,'时'],[$('#cronD').value,'日'],[$('#cronMo').value,'月'],[$('#cronW').value,'周']],h='';parts.forEach(function(p){var v=p[0],n=p[1];if(v==='*')h+=n+': 每一次\n';else if(v.includes('/'))h+=n+': 从第'+v.split('/')[0]+'开始，每'+v.split('/')[1]+n+'一次\n';else if(v.includes('-'))h+=n+': 从'+v.split('-')[0]+'到'+v.split('-')[1]+'\n';else if(v.includes(','))h+=n+': '+v.split(',').join('、')+'\n';else h+=n+': 第'+v+n+'\n'});$('#cronE').textContent=h}
+
+toolFuncs.jwtDecode=function(){
+  openModal('JWT解码',`<textarea id="jwtI" placeholder="粘贴JWT Token..." rows="4">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IiDwn4yNIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c</textarea>
+  <button class="btn btn-primary" onclick="decJWT()">解码</button><div class="result-box" id="jwtO" style="margin-top:16px"></div>`);
+};
+function decJWT(){var t=$('#jwtI').value.trim().split('.');if(t.length<3){$('#jwtO').textContent='无效的JWT格式';return}try{var h=JSON.parse(atob(t[0].replace(/-/g,'+').replace(/_/g,'/'))),p=JSON.parse(atob(t[1].replace(/-/g,'+').replace(/_/g,'/')));$('#jwtO').innerHTML='<b>Header:</b>\n'+JSON.stringify(h,null,2)+'\n\n<b>Payload:</b>\n'+JSON.stringify(p,null,2)+'\n\n<b>Signature:</b>\n'+t[2]}catch(e){$('#jwtO').textContent='解码失败: '+e.message}}
+
+toolFuncs.sqlFormat=function(){
+  openModal('SQL格式化',`<textarea id="sqlI" placeholder="输入SQL语句..." rows="5">SELECT * FROM users WHERE age > 18 AND name LIKE '%张%' ORDER BY created_at DESC LIMIT 10</textarea>
+  <div class="btn-group"><button class="btn btn-primary" onclick="fmtSQL()">格式化</button><button class="btn btn-secondary" onclick="copyText($('#sqlO').textContent)">复制</button></div>
+  <div class="result-box" id="sqlO"></div>`);
+};
+function fmtSQL(){var sql=$('#sqlI').value;var kws=['SELECT','FROM','WHERE','AND','OR','ORDER BY','GROUP BY','HAVING','LIMIT','OFFSET','INSERT INTO','VALUES','UPDATE','SET','DELETE FROM','JOIN','LEFT JOIN','RIGHT JOIN','INNER JOIN','ON','UNION','CREATE TABLE','ALTER TABLE','DROP TABLE','IF EXISTS','NOT NULL','PRIMARY KEY','FOREIGN KEY','AS','IN','BETWEEN','LIKE','IS NULL','IS NOT NULL','DISTINCT','CASE','WHEN','THEN','ELSE','END'];kws.forEach(function(kw){var re=new RegExp('\\b'+kw+'\\b','gi');sql=sql.replace(re,'\n'+kw)});sql=sql.replace(/^\n/,'').replace(/\n\s*\n/g,'\n');$('#sqlO').textContent=sql.trim()}
+
+toolFuncs.chmod=function(){
+  openModal('权限计算',`<p style="color:var(--text-light);margin-bottom:16px;font-size:.85rem">设置文件权限（勾选对应权限）</p>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+  <div></div><div style="text-align:center;font-weight:600">读(r)</div><div style="text-align:center;font-weight:600">写(w)</div><div style="text-align:center;font-weight:600">执行(x)</div>
+  <div style="font-weight:600">所有者</div><div style="text-align:center"><input type="checkbox" id="cmOr" checked onchange="calcChmod()"></div><div style="text-align:center"><input type="checkbox" id="cmOw" checked onchange="calcChmod()"></div><div style="text-align:center"><input type="checkbox" id="cmOx" checked onchange="calcChmod()"></div>
+  <div style="font-weight:600">用户组</div><div style="text-align:center"><input type="checkbox" id="cmGr" checked onchange="calcChmod()"></div><div style="text-align:center"><input type="checkbox" id="cmGw" onchange="calcChmod()"></div><div style="text-align:center"><input type="checkbox" id="cmGx" onchange="calcChmod()"></div>
+  <div style="font-weight:600">其他</div><div style="text-align:center"><input type="checkbox" id="cmAr" checked onchange="calcChmod()"></div><div style="text-align:center"><input type="checkbox" id="cmAw" onchange="calcChmod()"></div><div style="text-align:center"><input type="checkbox" id="cmAx" onchange="calcChmod()"></div>
+  </div>
+  <div class="stat-grid"><div class="stat-item"><div class="stat-value" id="cmOct">755</div><div class="stat-label">八进制</div></div><div class="stat-item"><div class="stat-value" style="font-size:.9rem" id="cmSym">rwxr-xr-x</div><div class="stat-label">符号表示</div></div><div class="stat-item"><div class="stat-value" style="font-size:.9rem" id="cmCmd">chmod 755</div><div class="stat-label">命令</div></div></div>
+  <div class="btn-group"><button class="btn btn-secondary" onclick="copyText('chmod '+$('#cmOct').textContent)">复制命令</button></div>`);
+  calcChmod();
+};
+function calcChmod(){var o=($('#cmOr').checked?4:0)+($('#cmOw').checked?2:0)+($('#cmOx').checked?1:0);var g=($('#cmGr').checked?4:0)+($('#cmGw').checked?2:0)+($('#cmGx').checked?1:0);var a=($('#cmAr').checked?4:0)+($('#cmAw').checked?2:0)+($('#cmAx').checked?1:0);var oct=''+o+g+a;$('#cmOct').textContent=oct;var sym=(o&4?'r':'-')+(o&2?'w':'-')+(o&1?'x':'-')+'|'+(g&4?'r':'-')+(g&2?'w':'-')+(g&1?'x':'-')+'|'+(a&4?'r':'-')+(a&2?'w':'-')+(a&1?'x':'-');$('#cmSym').textContent=sym;$('#cmCmd').textContent='chmod '+oct}
+</script>
+<script>
+// ===== 趣味小游戏 =====
+
+// --- 2048 ---
+toolFuncs.game2048=function(){
+  openModal('2048','<div class="game-score">得分: <span id="g2048score">0</span></div><div class="grid-2048" id="g2048board"></div><div class="game-msg" id="g2048msg"></div><div class="btn-group" style="justify-content:center"><button class="btn btn-primary game-btn" onclick="init2048()">新游戏</button></div><p style="text-align:center;color:var(--text-light);font-size:.82rem;margin-top:8px">使用方向键或滑动操作</p>');
+  init2048();
+};
+var grid2048, score2048;
+function init2048(){grid2048=Array(4).fill(null).map(()=>Array(4).fill(0));score2048=0;$('#g2048score').textContent='0';$('#g2048msg').textContent='';addTile2048();addTile2048();draw2048();setup2048Input()}
+function addTile2048(){var empty=[];for(var r=0;r<4;r++)for(var c=0;c<4;c++)if(grid2048[r][c]===0)empty.push([r,c]);if(!empty.length)return;var cell=empty[Math.floor(Math.random()*empty.length)];grid2048[cell[0]][cell[1]]=Math.random()<0.9?2:4}
+function draw2048(){var h='';for(var r=0;r<4;r++)for(var c=0;c<4;c++){var v=grid2048[r][c],cls=v?'v'+(v<=2048?v:'super'):'';h+='<div class="cell-2048 '+(v?cls:'')+'">'+(v||'')+'</div>'}$('#g2048board').innerHTML=h}
+function move2048(dir){var moved=false,merged=[[1,2,3],[2,3],[3]],old=JSON.stringify(grid2048);
+  for(var r=0;r<4;r++){var row=grid2048[r].filter(v=>v!==0);if(dir==='left'){row=mergeRow(row);while(row.length<4)row.push(0);grid2048[r]=row}
+  else if(dir==='right'){row=mergeRow(row.reverse()).reverse();while(row.length<4)row.unshift(0);grid2048[r]=row}}
+  if(dir==='up'||dir==='down'){for(var c=0;c<4;c++){var col=[];for(var r=0;r<4;r++)col.push(grid2048[r][c]);col=col.filter(v=>v!==0);if(dir==='up'){col=mergeRow(col);while(col.length<4)col.push(0)}else{col=mergeRow(col.reverse()).reverse();while(col.length<4)col.unshift(0)}for(var r=0;r<4;r++)grid2048[r][c]=col[r]}}
+  if(JSON.stringify(grid2048)!==old){addTile2048();draw2048();check2048()}else{$('#g2048msg').textContent='无法移动'}}
+function mergeRow(row){for(var i=0;i<row.length-1;i++){if(row[i]===row[i+1]){row[i]*=2;score2048+=row[i];row.splice(i+1,1)}}$('#g2048score').textContent=score2048;return row}
+function check2048(){for(var r=0;r<4;r++)for(var c=0;c<4;c++){if(grid2048[r][c]===2048){$('#g2048msg').textContent='🎉 你赢了！';$('#g2048msg').style.color='var(--green)';return}if(grid2048[r][c]===0)return;var v=grid2048[r][c];if(c<3&&v===grid2048[r][c+1])return;if(r<3&&v===grid2048[r+1][c])return}$('#g2048msg').textContent='游戏结束！';$('#g2048msg').style.color='var(--red)'}
+var touchSX2048,touchSY2048;
+function setup2048Input(){document.onkeydown=function(e){if($('#modalOverlay').classList.contains('show')&&$('#modalTitle').textContent==='2048'){if(e.key==='ArrowLeft')move2048('left');else if(e.key==='ArrowRight')move2048('right');else if(e.key==='ArrowUp')move2048('up');else if(e.key==='ArrowDown')move2048('down');else return;e.preventDefault()}}}
+// --- 扫雷 ---
+toolFuncs.minesweeper=function(){
+  openModal('扫雷','<div style="text-align:center;margin-bottom:12px;font-size:.9rem"><span>&#x1F4A3; <span id="msMines">10</span></span> &nbsp; <span>&#x23F1; <span id="msTime">0</span>s</span> &nbsp; <button class="btn btn-secondary" style="padding:6px 12px;font-size:.8rem" onclick="initMS()">新游戏</button></div><div style="text-align:center"><div class="grid-mine" id="msBoard" oncontextmenu="return false"></div></div><div class="game-msg" id="msMsg"></div><p style="text-align:center;color:var(--text-light);font-size:.82rem;margin-top:8px">左键揭开，右键标旗</p>');
+  initMS();
+};
+var msGrid,msRevealed,msFlags,msRows=9,msCols=9,msMineCount=10,msGameOver,msFirstClick,msTimer;
+function initMS(){msGrid=Array(msRows).fill(null).map(function(){return Array(msCols).fill(0)});msRevealed=Array(msRows).fill(null).map(function(){return Array(msCols).fill(false)});msFlags=Array(msRows).fill(null).map(function(){return Array(msCols).fill(false)});msGameOver=false;msFirstClick=true;clearInterval(msTimer);$('#msTime').textContent='0';$('#msMsg').textContent='';$('#msMines').textContent=msMineCount;drawMS()}
+function placeMines(er,ec){var placed=0;while(placed<msMineCount){var r=Math.floor(Math.random()*msRows),c=Math.floor(Math.random()*msCols);if(msGrid[r][c]===-1||(Math.abs(r-er)<=1&&Math.abs(c-ec)<=1))continue;msGrid[r][c]=-1;placed++}for(var r=0;r<msRows;r++)for(var c=0;c<msCols;c++){if(msGrid[r][c]===-1)continue;var count=0;for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){var nr=r+dr,nc=c+dc;if(nr>=0&&nr<msRows&&nc>=0&&nc<msCols&&msGrid[nr][nc]===-1)count++}msGrid[r][c]=count}}
+function drawMS(){var h='<div style="display:inline-grid;grid-template-columns:repeat('+msCols+',36px);gap:2px">';for(var r=0;r<msRows;r++)for(var c=0;c<msCols;c++){var cls='cell-mine',content='';if(msRevealed[r][c]){cls+=' revealed';if(msGrid[r][c]===-1){cls+=' mine-exploded';content='\u{1F4A3}'}else if(msGrid[r][c]>0){cls+=' n'+msGrid[r][c];content=msGrid[r][c]}}else if(msFlags[r][c])cls+=' flagged';h+='<div class="'+cls+'" onclick="revealMS('+r+','+c+')" oncontextmenu="flagMS('+r+','+c+');return false">'+content+'</div>'}h+='</div>';$('#msBoard').innerHTML=h}
+function revealMS(r,c){if(msGameOver||msFlags[r][c]||msRevealed[r][c])return;if(msFirstClick){msFirstClick=false;placeMines(r,c);var t=0;msTimer=setInterval(function(){$('#msTime').textContent=++t},1000)}if(msGrid[r][c]===-1){msGameOver=true;clearInterval(msTimer);$('#msMsg').textContent='\u{1F4A5} 踩雷了！';$('#msMsg').style.color='var(--red)';for(var i=0;i<msRows;i++)for(var j=0;j<msCols;j++)if(msGrid[i][j]===-1)msRevealed[i][j]=true;drawMS();return}floodMS(r,c);drawMS();checkMSWin()}
+function floodMS(r,c){if(r<0||r>=msRows||c<0||c>=msCols||msRevealed[r][c]||msFlags[r][c])return;msRevealed[r][c]=true;if(msGrid[r][c]>0)return;for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++)floodMS(r+dr,c+dc)}
+function flagMS(r,c){if(msGameOver||msRevealed[r][c])return;msFlags[r][c]=!msFlags[r][c];drawMS()}
+function checkMSWin(){var unrevealed=0;for(var r=0;r<msRows;r++)for(var c=0;c<msCols;c++)if(!msRevealed[r][c])unrevealed++;if(unrevealed===msMineCount){msGameOver=true;clearInterval(msTimer);$('#msMsg').textContent='\u{1F389} 恭喜通关！';$('#msMsg').style.color='var(--green)'}}
+
+// --- 井字棋 ---
+toolFuncs.tictactoe=function(){
+  openModal('井字棋','<div class="game-score" id="tttScore">X 先手</div><div class="grid-ttt" id="tttBoard"></div><div class="game-msg" id="tttMsg"></div><div class="btn-group" style="justify-content:center"><button class="btn btn-primary game-btn" onclick="initTTT()">新游戏</button><label style="display:flex;align-items:center;gap:4px;font-size:.85rem"><input type="checkbox" id="tttAI" checked> AI对手</label></div>');
+  initTTT();
+};
+var tttBoard,tttTurn,tttOver;
+function initTTT(){tttBoard=Array(9).fill('');tttTurn='X';tttOver=false;$('#tttScore').textContent='X 先手';$('#tttMsg').textContent='';drawTTT()}
+function drawTTT(){var h='';for(var i=0;i<9;i++)h+='<div class="cell-ttt '+(tttBoard[i]?tttBoard[i].toLowerCase():'')+'" onclick="playTTT('+i+')">'+tttBoard[i]+'</div>';$('#tttBoard').innerHTML=h}
+function playTTT(i){if(tttOver||tttBoard[i])return;tttBoard[i]=tttTurn;drawTTT();if(checkTTTWin(tttTurn)){tttOver=true;$('#tttMsg').textContent=tttTurn==='X'?'\u{1F389} X 赢了！':'\u{1F622} O 赢了！';$('#tttMsg').style.color=tttTurn==='X'?'var(--primary)':'var(--red)';return}if(!tttBoard.includes('')){tttOver=true;$('#tttMsg').textContent='平局！';return}tttTurn=tttTurn==='X'?'O':'X';$('#tttScore').textContent=tttTurn+' 的回合';if(tttTurn==='O'&&$('#tttAI').checked)setTimeout(aiTTT,300)}
+function aiTTT(){if(tttOver)return;var empty=[];for(var i=0;i<9;i++)if(!tttBoard[i])empty.push(i);if(!empty.length)return;var pick=-1;for(var j=0;j<empty.length;j++){var i=empty[j];tttBoard[i]='O';if(checkTTTWin('O')){pick=i;break}tttBoard[i]=''}if(pick===-1){for(var j=0;j<empty.length;j++){var i=empty[j];tttBoard[i]='X';if(checkTTTWin('X')){pick=i;break}tttBoard[i]=''}}if(pick===-1){pick=empty.includes(4)?4:empty[Math.floor(Math.random()*empty.length)]}tttBoard[pick]='O';drawTTT();if(checkTTTWin('O')){tttOver=true;$('#tttMsg').textContent='\u{1F622} O 赢了！';return}if(!tttBoard.includes('')){tttOver=true;$('#tttMsg').textContent='平局！'}}
+function checkTTTWin(p){var w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return w.some(function(l){return tttBoard[l[0]]===p&&tttBoard[l[1]]===p&&tttBoard[l[2]]===p})}
+// --- 贪吃蛇 ---
+toolFuncs.snake=function(){
+  openModal('贪吃蛇','<div class="game-score">得分: <span id="snkScore">0</span></div><div style="text-align:center"><canvas id="snkCv" class="snake-canvas" width="300" height="300"></canvas></div><div class="game-msg" id="snkMsg">按空格开始</div><div class="btn-group" style="justify-content:center"><button class="btn btn-primary game-btn" onclick="initSnake()">新游戏</button></div><p style="text-align:center;color:var(--text-light);font-size:.82rem;margin-top:8px">方向键或WASD控制</p>');
+  initSnake();
+};
+var snk,snkFood,snkDir,snkScore,snkOver,snkStarted,snkInterval,snkSz=15,snkW=20,snkH=20;
+function initSnake(){snk=[[10,10]];snkDir=[1,0];snkScore=0;snkOver=false;snkStarted=false;clearInterval(snkInterval);$('#snkScore').textContent='0';$('#snkMsg').textContent='按空格开始';placeSnkFood();drawSnake()}
+function placeSnkFood(){var r,c;do{r=Math.floor(Math.random()*snkH);c=Math.floor(Math.random()*snkW)}while(snk.some(function(s){return s[0]===r&&s[1]===c}));snkFood=[r,c]}
+function drawSnake(){var cv=$('#snkCv'),ctx=cv.getContext('2d');ctx.fillStyle='#1e293b';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#22c55e';snk.forEach(function(s,i){ctx.fillStyle=i===0?'#16a34a':'#22c55e';ctx.fillRect(s[1]*snkSz+1,s[0]*snkSz+1,snkSz-2,snkSz-2)});ctx.fillStyle='#ef4444';ctx.fillRect(snkFood[1]*snkSz+1,snkFood[0]*snkSz+1,snkSz-2,snkSz-2)}
+function startSnake(){if(snkStarted)return;snkStarted=true;$('#snkMsg').textContent='';snkInterval=setInterval(updateSnake,120)}
+function updateSnake(){if(snkOver)return;var head=[snk[0][0]+snkDir[0],snk[0][1]+snkDir[1]];if(head[0]<0||head[0]>=snkH||head[1]<0||head[1]>=snkW||snk.some(function(s){return s[0]===head[0]&&s[1]===head[1]})){snkOver=true;clearInterval(snkInterval);$('#snkMsg').textContent='游戏结束！得分: '+snkScore;$('#snkMsg').style.color='var(--red)';return}snk.unshift(head);if(head[0]===snkFood[0]&&head[1]===snkFood[1]){snkScore++;$('#snkScore').textContent=snkScore;placeSnkFood()}else snk.pop();drawSnake()}
+
+// --- 打地鼠 ---
+toolFuncs.whack=function(){
+  openModal('打地鼠','<div class="game-score">得分: <span id="wkScore">0</span> | 剩余: <span id="wkTime">30</span>s</div><div class="grid-whack" id="wkBoard"></div><div class="game-msg" id="wkMsg"></div><div class="btn-group" style="justify-content:center"><button class="btn btn-primary game-btn" onclick="startWhack()">开始游戏</button><button class="btn btn-secondary game-btn" onclick="initWhack()">重置</button></div>');
+  initWhack();
+};
+var wkScore,wkTime,wkInterval,wkMole,wkOver;
+function initWhack(){wkScore=0;wkTime=30;wkOver=false;wkMole=-1;clearInterval(wkInterval);$('#wkScore').textContent='0';$('#wkTime').textContent='30';$('#wkMsg').textContent='点击开始游戏！';drawWhack()}
+function drawWhack(){var h='';for(var i=0;i<9;i++)h+='<div class="cell-whack'+(i===wkMole?' active':'')+'" onclick="whackMole('+i+')">'+(i===wkMole?'🐹':'')+'</div>';$('#wkBoard').innerHTML=h}
+function startWhack(){wkOver=false;wkInterval=setInterval(function(){wkTime--;$('#wkTime').textContent=wkTime;if(wkTime<=0){clearInterval(wkInterval);wkOver=true;wkMole=-1;drawWhack();$('#wkMsg').textContent='时间到！得分: '+wkScore;$('#wkMsg').style.color='var(--green)';return}wkMole=Math.floor(Math.random()*9);drawWhack()},800)}
+function whackMole(i){if(wkOver||i!==wkMole)return;wkScore++;$('#wkScore').textContent=wkScore;wkMole=-1;drawWhack();if(!wkInterval||wkTime>0&&!document.hidden)setTimeout(function(){if(!wkOver&&wkTime>0){wkMole=Math.floor(Math.random()*9);drawWhack()}},400)}
+
+// --- 记忆翻牌 ---
+toolFuncs.memory=function(){
+  openModal('记忆翻牌','<div class="game-score">翻牌次数: <span id="memMoves">0</span> | 配对: <span id="memPairs">0</span>/8</div><div style="text-align:center"><div class="grid-memory" id="memBoard" style="grid-template-columns:repeat(4,70px)"></div></div><div class="game-msg" id="memMsg"></div><div class="btn-group" style="justify-content:center"><button class="btn btn-primary game-btn" onclick="initMemory()">新游戏</button></div>');
+  initMemory();
+};
+var memCards,memRevealed,memMatched,memFirst,memSecond,memLock,memMoves,memPairs;
+var memEmojis=['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+function initMemory(){var cards=[...memEmojis,...memEmojis];cards.sort(()=>Math.random()-.5);memCards=cards;memRevealed=Array(16).fill(false);memMatched=Array(16).fill(false);memFirst=-1;memSecond=-1;memLock=false;memMoves=0;memPairs=0;$('#memMoves').textContent='0';$('#memPairs').textContent='0';$('#memMsg').textContent='';drawMemory()}
+function drawMemory(){var h='';for(var i=0;i<16;i++){var cls='cell-memory';if(memMatched[i])cls+=' matched';else if(memRevealed[i])cls+=' revealed';var content=memRevealed[i]||memMatched[i]?memCards[i]:'?';h+='<div class="'+cls+'" onclick="flipMem('+i+')">'+content+'</div>'}$('#memBoard').innerHTML=h}
+function flipMem(i){if(memLock||memRevealed[i]||memMatched[i])return;memRevealed[i]=true;drawMemory();if(memFirst===-1){memFirst=i}else{memSecond=i;memMoves++;$('#memMoves').textContent=memMoves;memLock=true;if(memCards[memFirst]===memCards[memSecond]){memMatched[memFirst]=memMatched[memSecond]=true;memPairs++;$('#memPairs').textContent=memPairs;memFirst=-1;memSecond=-1;memLock=false;drawMemory();if(memPairs===8){$('#memMsg').textContent='🎉 全部配对成功！用了 '+memMoves+' 次';$('#memMsg').style.color='var(--green)'}}else{setTimeout(function(){memRevealed[memFirst]=memRevealed[memSecond]=false;memFirst=-1;memSecond=-1;memLock=false;drawMemory()},800)}}}
+
+// --- 键盘事件统一处理 ---
+document.addEventListener('keydown',function(e){
+  if(!$('#modalOverlay').classList.contains('show'))return;
+  var title=$('#modalTitle').textContent;
+  if(title==='2048'){
+    if(e.key==='ArrowLeft'){move2048('left');e.preventDefault()}
+    else if(e.key==='ArrowRight'){move2048('right');e.preventDefault()}
+    else if(e.key==='ArrowUp'){move2048('up');e.preventDefault()}
+    else if(e.key==='ArrowDown'){move2048('down');e.preventDefault()}
+  }
+  if(title==='贪吃蛇'){
+    if((e.key==='ArrowUp'||e.key==='w')&&snkDir[0]!==1){snkDir=[-1,0];if(!snkStarted)startSnake();e.preventDefault()}
+    else if((e.key==='ArrowDown'||e.key==='s')&&snkDir[0]!==-1){snkDir=[1,0];if(!snkStarted)startSnake();e.preventDefault()}
+    else if((e.key==='ArrowLeft'||e.key==='a')&&snkDir[1]!==1){snkDir=[0,-1];if(!snkStarted)startSnake();e.preventDefault()}
+    else if((e.key==='ArrowRight'||e.key==='d')&&snkDir[1]!==-1){snkDir=[0,1];if(!snkStarted)startSnake();e.preventDefault()}
+    else if(e.key===' '){if(snkOver)initSnake();else startSnake();e.preventDefault()}
+  }
+});
+</script>
+</body></html>
